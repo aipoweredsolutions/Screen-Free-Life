@@ -541,6 +541,26 @@ dialog[open] .modal-inner{animation:pop .2s var(--ease)}
 
 @media (max-width:560px){.banner{flex-wrap:wrap}.banner p{flex:1 1 calc(100% - 40px)}.banner>.btn,.banner>.row-wrap{margin-left:32px}}
 
+/* Light card surfaces: colour stays in low-contrast backgrounds and borders;
+   all text continues to use the shared accessible text tokens. */
+:root{
+  --tint-sage:#F1F5EF; --tint-oat:#F8F3EB; --tint-mist:#EEF3F3; --tint-blush:#F8F0ED;
+  --tint-sage-border:#D6E0D4; --tint-oat-border:#E7DCCD; --tint-mist-border:#D4E1E1; --tint-blush-border:#E9D8D1;
+}
+[data-theme="dark"]{
+  --tint-sage:#283027; --tint-oat:#302B24; --tint-mist:#252F2F; --tint-blush:#332925;
+  --tint-sage-border:#465344; --tint-oat-border:#514737; --tint-mist-border:#405150; --tint-blush-border:#553F37;
+}
+.card[data-tone="sage"],.tone-sage{background:var(--tint-sage);border-color:var(--tint-sage-border)}
+.card[data-tone="oat"],.tone-oat{background:var(--tint-oat);border-color:var(--tint-oat-border)}
+.card[data-tone="mist"],.tone-mist{background:var(--tint-mist);border-color:var(--tint-mist-border)}
+.card[data-tone="blush"],.tone-blush{background:var(--tint-blush);border-color:var(--tint-blush-border)}
+.metric:nth-child(4n+1){background:var(--tint-sage);border-color:var(--tint-sage-border)}
+.metric:nth-child(4n+2){background:var(--tint-oat);border-color:var(--tint-oat-border)}
+.metric:nth-child(4n+3){background:var(--tint-mist);border-color:var(--tint-mist-border)}
+.metric:nth-child(4n){background:var(--tint-blush);border-color:var(--tint-blush-border)}
+.metric:hover{filter:brightness(.985)}
+
 /* ==========================================================================
    Screen-Free Life
    ========================================================================== */
@@ -678,6 +698,24 @@ dialog[open] .modal-inner{animation:pop .2s var(--ease)}
 .icon-pick label{width:40px;height:40px;border-radius:10px;border:1px solid var(--border-strong);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-2);background:var(--surface)}
 .icon-pick input:checked+label{border-color:var(--accent-strong);background:var(--accent-soft);color:var(--accent-strong);box-shadow:0 0 0 1px var(--accent-strong)}
 .icon-pick input:focus-visible+label{outline:2px solid var(--focus);outline-offset:2px}
+
+/* Catalogue and planning surfaces: gentle colour groups make free time easier to browse. */
+.lib-grid .act-card:nth-child(4n+1){background:var(--tint-sage);border-color:var(--tint-sage-border)}
+.lib-grid .act-card:nth-child(4n+2){background:var(--tint-oat);border-color:var(--tint-oat-border)}
+.lib-grid .act-card:nth-child(4n+3){background:var(--tint-mist);border-color:var(--tint-mist-border)}
+.lib-grid .act-card:nth-child(4n){background:var(--tint-blush);border-color:var(--tint-blush-border)}
+.lib-grid .act-card:nth-child(4n+1) .band{background:color-mix(in srgb,var(--tint-sage) 82%,var(--surface))}
+.lib-grid .act-card:nth-child(4n+2) .band{background:color-mix(in srgb,var(--tint-oat) 82%,var(--surface))}
+.lib-grid .act-card:nth-child(4n+3) .band{background:color-mix(in srgb,var(--tint-mist) 82%,var(--surface))}
+.lib-grid .act-card:nth-child(4n) .band{background:color-mix(in srgb,var(--tint-blush) 82%,var(--surface))}
+.day-col:nth-child(7n+1) .dh{background:color-mix(in srgb,var(--tint-sage) 65%,var(--surface))}
+.day-col:nth-child(7n+2) .dh{background:color-mix(in srgb,var(--tint-oat) 65%,var(--surface))}
+.day-col:nth-child(7n+3) .dh{background:color-mix(in srgb,var(--tint-mist) 65%,var(--surface))}
+.day-col:nth-child(7n+4) .dh{background:color-mix(in srgb,var(--tint-blush) 65%,var(--surface))}
+.book:nth-child(4n+1){background:var(--tint-sage);border-color:var(--tint-sage-border)}
+.book:nth-child(4n+2){background:var(--tint-oat);border-color:var(--tint-oat-border)}
+.book:nth-child(4n+3){background:var(--tint-mist);border-color:var(--tint-mist-border)}
+.book:nth-child(4n){background:var(--tint-blush);border-color:var(--tint-blush-border)}
 </style>
 </head>
 <body>
