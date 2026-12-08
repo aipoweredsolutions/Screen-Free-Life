@@ -85,7 +85,7 @@ These describe your own records. They don’t measure wellbeing, and less screen
 ### Settings
 - **Weekly goals**: activities and minutes per week.
 - **Categories**: add, rename, change the icon, or delete. Items move to the category you choose.
-- Theme (light, dark or match your device), page tips and the welcome guide.
+- Theme (light, dark or match your device), five colour palettes (white, light pink, light purple, light sage and light teal), page tips and the welcome guide.
 - Backup and restore, sample data, and reset.
 
 ---

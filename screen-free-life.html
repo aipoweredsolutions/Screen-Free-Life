@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='8' fill='%235F6B5D'/%3E%3Ccircle cx='14' cy='14' r='7' fill='none' stroke='%23F7F5F0' stroke-width='1.8'/%3E%3Ccircle cx='14' cy='14' r='2.4' fill='%23F7F5F0'/%3E%3C/svg%3E">
 <script>
 /* Apply saved theme before first paint to avoid a flash. */
-(function(){try{var t=localStorage.getItem('as.screen-free-life.theme')||'system';var d=t==='dark'||(t==='system'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');}catch(e){}})();
+(function(){try{var t=localStorage.getItem('as.screen-free-life.theme')||'system';var p=localStorage.getItem('as.screen-free-life.palette')||'white';var d=t==='dark'||(t==='system'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');document.documentElement.setAttribute('data-palette',/^(white|blush|lavender|sage|teal)$/.test(p)?p:'white');}catch(e){}})();
 </script>
 <style>
 /* ==========================================================================
@@ -379,6 +379,7 @@ form.card{align-self:start}
 .table tbody th{font-weight:500}
 .table td.n,.table th.n{text-align:right;font-variant-numeric:tabular-nums}
 .table tr:last-child td{border-bottom:0}
+.table td.n:last-child,.table th.n:last-child{white-space:normal}
 .change-good{color:var(--success);font-weight:500}
 .change-neutral{color:var(--text-2)}
 
@@ -542,6 +543,138 @@ dialog[open] .modal-inner{animation:pop .2s var(--ease)}
 @media (max-width:560px){.banner{flex-wrap:wrap}.banner p{flex:1 1 calc(100% - 40px)}.banner>.btn,.banner>.row-wrap{margin-left:32px}}
 
 /* ==========================================================================
+   Soft editorial colour system
+   Eight muted hues map to content. Colour lives in surfaces, borders, stripes,
+   icons, bars and chart series. Body text keeps the neutral text tokens.
+   ========================================================================== */
+:root{
+  --hue-sage-bg:#E5EDE3;--hue-sage-bd:#C9D8C5;--hue-sage-ink:#3D5437;--hue-sage-solid:#658A5B;
+  --hue-terracotta-bg:#F5E4DD;--hue-terracotta-bd:#EAC7B8;--hue-terracotta-ink:#793F27;--hue-terracotta-solid:#C16339;
+  --hue-indigo-bg:#E2E5F4;--hue-indigo-bd:#C3C9E8;--hue-indigo-ink:#3B4898;--hue-indigo-solid:#6878C5;
+  --hue-teal-bg:#DBEDEC;--hue-teal-bd:#B3DAD6;--hue-teal-ink:#26534D;--hue-teal-solid:#3E8B82;
+  --hue-rose-bg:#F5E5E9;--hue-rose-bd:#EBC8D2;--hue-rose-ink:#843048;--hue-rose-solid:#C3607B;
+  --hue-amber-bg:#F7EDD9;--hue-amber-bd:#EFD9AF;--hue-amber-ink:#654C12;--hue-amber-solid:#A47920;
+  --hue-lavender-bg:#EBE6F5;--hue-lavender-bd:#D5CAEA;--hue-lavender-ink:#5B3E98;--hue-lavender-solid:#896DC3;
+  --hue-sky-bg:#E1EDF6;--hue-sky-bd:#C0D8EC;--hue-sky-ink:#255377;--hue-sky-solid:#3A85C6;
+}
+[data-theme="dark"]{
+  --hue-sage-bg:#353E30;--hue-sage-bd:#485741;--hue-sage-ink:#C3D3BC;--hue-sage-solid:#7FA374;
+  --hue-terracotta-bg:#45362A;--hue-terracotta-bd:#674735;--hue-terracotta-ink:#E8C2B7;--hue-terracotta-solid:#CC7A57;
+  --hue-indigo-bg:#323741;--hue-indigo-bd:#414963;--hue-indigo-ink:#C0C8E9;--hue-indigo-solid:#7D8DCE;
+  --hue-teal-bg:#2B3F38;--hue-teal-bd:#335952;--hue-teal-ink:#A7D7D3;--hue-teal-solid:#4AA79E;
+  --hue-rose-bg:#453636;--hue-rose-bd:#68484D;--hue-rose-ink:#EAC2CA;--hue-rose-solid:#CF7C93;
+  --hue-amber-bg:#473E26;--hue-amber-bd:#6C582D;--hue-amber-ink:#EFD0A4;--hue-amber-solid:#D9A441;
+  --hue-lavender-bg:#3B3842;--hue-lavender-bd:#534A64;--hue-lavender-ink:#D6C8EA;--hue-lavender-solid:#9B82CC;
+  --hue-sky-bg:#313E43;--hue-sky-bd:#3F5767;--hue-sky-ink:#BAD5E9;--hue-sky-solid:#6AA3D2;
+}
+[data-hue="sage"]{--h-bg:var(--hue-sage-bg);--h-bd:var(--hue-sage-bd);--h-ink:var(--hue-sage-ink);--h-solid:var(--hue-sage-solid)}
+[data-hue="terracotta"]{--h-bg:var(--hue-terracotta-bg);--h-bd:var(--hue-terracotta-bd);--h-ink:var(--hue-terracotta-ink);--h-solid:var(--hue-terracotta-solid)}
+[data-hue="indigo"]{--h-bg:var(--hue-indigo-bg);--h-bd:var(--hue-indigo-bd);--h-ink:var(--hue-indigo-ink);--h-solid:var(--hue-indigo-solid)}
+[data-hue="teal"]{--h-bg:var(--hue-teal-bg);--h-bd:var(--hue-teal-bd);--h-ink:var(--hue-teal-ink);--h-solid:var(--hue-teal-solid)}
+[data-hue="rose"]{--h-bg:var(--hue-rose-bg);--h-bd:var(--hue-rose-bd);--h-ink:var(--hue-rose-ink);--h-solid:var(--hue-rose-solid)}
+[data-hue="amber"]{--h-bg:var(--hue-amber-bg);--h-bd:var(--hue-amber-bd);--h-ink:var(--hue-amber-ink);--h-solid:var(--hue-amber-solid)}
+[data-hue="lavender"]{--h-bg:var(--hue-lavender-bg);--h-bd:var(--hue-lavender-bd);--h-ink:var(--hue-lavender-ink);--h-solid:var(--hue-lavender-solid)}
+[data-hue="sky"]{--h-bg:var(--hue-sky-bg);--h-bd:var(--hue-sky-bd);--h-ink:var(--hue-sky-ink);--h-solid:var(--hue-sky-solid)}
+.nav>li:nth-child(8n+1),.tabbar>a:nth-child(8n+1){--h-bg:var(--hue-sage-bg);--h-bd:var(--hue-sage-bd);--h-ink:var(--hue-sage-ink);--h-solid:var(--hue-sage-solid)}
+.nav>li:nth-child(8n+2),.tabbar>a:nth-child(8n+2){--h-bg:var(--hue-indigo-bg);--h-bd:var(--hue-indigo-bd);--h-ink:var(--hue-indigo-ink);--h-solid:var(--hue-indigo-solid)}
+.nav>li:nth-child(8n+3),.tabbar>a:nth-child(8n+3){--h-bg:var(--hue-amber-bg);--h-bd:var(--hue-amber-bd);--h-ink:var(--hue-amber-ink);--h-solid:var(--hue-amber-solid)}
+.nav>li:nth-child(8n+4),.tabbar>a:nth-child(8n+4){--h-bg:var(--hue-teal-bg);--h-bd:var(--hue-teal-bd);--h-ink:var(--hue-teal-ink);--h-solid:var(--hue-teal-solid)}
+.nav>li:nth-child(8n+5),.tabbar>a:nth-child(8n+5){--h-bg:var(--hue-rose-bg);--h-bd:var(--hue-rose-bd);--h-ink:var(--hue-rose-ink);--h-solid:var(--hue-rose-solid)}
+.nav>li:nth-child(8n+6),.tabbar>a:nth-child(8n+6){--h-bg:var(--hue-lavender-bg);--h-bd:var(--hue-lavender-bd);--h-ink:var(--hue-lavender-ink);--h-solid:var(--hue-lavender-solid)}
+.nav>li:nth-child(8n+7),.tabbar>a:nth-child(8n+7){--h-bg:var(--hue-terracotta-bg);--h-bd:var(--hue-terracotta-bd);--h-ink:var(--hue-terracotta-ink);--h-solid:var(--hue-terracotta-solid)}
+.nav>li:nth-child(8n+8),.tabbar>a:nth-child(8n+8){--h-bg:var(--hue-sky-bg);--h-bd:var(--hue-sky-bd);--h-ink:var(--hue-sky-ink);--h-solid:var(--hue-sky-solid)}
+
+/* Tiles take their hue surface, border and a 3px top stripe. */
+.card[data-hue],.metric[data-hue],.stat[data-hue],.idea[data-hue],.menu-section[data-hue],.act-card[data-hue],.habit-card[data-hue],.proj-card[data-hue],.result-hero[data-hue],.hobby[data-hue],.book[data-hue],.entry[data-hue],.suggestion[data-hue],.today-stats>[data-hue],.proj-stats>[data-hue],.habit-stats>[data-hue],.overview>[data-hue]{
+  background:var(--h-bg);border-color:var(--h-bd);box-shadow:inset 0 3px 0 var(--h-solid),var(--shadow)}
+.card-flat[data-hue],.stat[data-hue],.today-stats>[data-hue],.proj-stats>[data-hue],.habit-stats>[data-hue],.overview>[data-hue]{box-shadow:inset 0 3px 0 var(--h-solid)}
+.menu-section[data-hue] .menu-section-head,.act-card[data-hue] .band{background:color-mix(in srgb,var(--h-bd) 45%,var(--h-bg))}
+.metric[data-hue]:hover{filter:brightness(.98)}
+/* Light theme: tints are darker than white, so small secondary text and status colours step down slightly. */
+[data-theme="light"] [data-hue]{--text-2:#5A5C54;--warning:#76551A;--accent-strong:#4F5A4D}
+[data-theme="dark"] [data-hue]{--error:#EBA095}
+/* Icon badges */
+:is(.cat-badge,.activity-icon,.empty-icon,.ms-mark)[data-hue],[data-hue] :is(.cat-badge,.activity-icon,.empty-icon):not(.alt){background:var(--h-bd);color:var(--h-ink)}
+[data-hue] .ms-mark,.ms-mark[data-hue]{border-color:var(--h-solid);color:var(--h-ink)}
+[data-hue] .metric-top .ic,[data-hue] .card-head h2 .ic,[data-hue] .card-head h3 .ic{color:var(--h-ink)}
+/* Progress, rings, legends, sparklines */
+[data-hue] .bar{background:color-mix(in srgb,var(--h-bd) 55%,var(--surface));border-color:var(--h-bd)}
+[data-hue] .bar:not(.done):not(.taupe)>span{background:var(--h-solid)}
+[data-hue] .ring .ring-bg,[data-hue] .big-ring .bg{stroke:var(--h-bd)}
+[data-hue] .ring .ring-fg,[data-hue] .big-ring .fg{stroke:var(--h-solid)}
+[data-hue] .legend .sw:not(.taupe):not(.line){background:var(--h-solid)}
+/* Pills and tags (status pills keep their meaning) */
+[data-hue] :is(.pill,.tag):not(.pill-success):not(.pill-warn):not(.pill-error):not(.pill-accent){background:var(--h-bd);color:var(--h-ink);border-color:transparent}
+/* Category chips */
+.chip[data-hue]{background:var(--h-bg);border-color:var(--h-bd)}
+.chip[data-hue] .ic{color:var(--h-ink)}
+.chip[data-hue]:hover{border-color:var(--h-solid)}
+.chip[data-hue][aria-pressed="true"]{background:var(--h-ink);border-color:var(--h-ink);color:var(--on-accent)}
+.chip[data-hue][aria-pressed="true"] .ic{color:inherit}
+/* Navigation */
+.nav>li>a .ic{color:var(--h-solid)}
+.nav>li>a:hover{background:var(--h-bg)}
+.nav>li>a[aria-current="page"]{background:var(--h-bg);border-color:var(--h-bd);box-shadow:inset 3px 0 0 var(--h-solid)}
+.nav>li>a[aria-current="page"] .ic{color:var(--h-ink)}
+.tabbar>a .ic{color:var(--h-solid)}
+.tabbar>a[aria-current="page"]{color:var(--h-ink)}
+.tabbar>a[aria-current="page"] .ic{color:var(--h-ink)}
+
+/* ============================================================================
+   User-selectable colour palettes
+   Presets keep the interface readable while letting each person choose a mood.
+   ============================================================================ */
+[data-palette="white"]{
+  --bg:#FFFFFF;--surface:#FFFFFF;--surface-2:#FAFAFA;--surface-sunk:#F2F2F2;
+  --accent:#A5B4AA;--accent-strong:#56615B;--accent-soft:#EDF1EE;--accent-2:#A9A0B0;--accent-2-soft:#F1EEF3;--focus:#56615B;
+}
+[data-palette="blush"]{
+  --bg:#FFF8FA;--surface:#FFFFFF;--surface-2:#FFF0F4;--surface-sunk:#FBE8EE;
+  --accent:#D4A0AE;--accent-strong:#8A5367;--accent-soft:#FCECEF;--accent-2:#BCA3B3;--accent-2-soft:#F5EDF2;--focus:#8A5367;
+}
+[data-palette="lavender"]{
+  --bg:#FBF9FF;--surface:#FFFFFF;--surface-2:#F2EEFB;--surface-sunk:#EAE4F5;
+  --accent:#B5A2D0;--accent-strong:#674F8C;--accent-soft:#F0EBF7;--accent-2:#A9A0C0;--accent-2-soft:#F1EEF7;--focus:#674F8C;
+}
+[data-palette="sage"]{
+  --bg:#F7FBF5;--surface:#FFFFFF;--surface-2:#EDF5EA;--surface-sunk:#E3EDE0;
+  --accent:#A6BBA1;--accent-strong:#50694B;--accent-soft:#EAF1E8;--accent-2:#A9B5A4;--accent-2-soft:#EFF3ED;--focus:#50694B;
+}
+[data-palette="teal"]{
+  --bg:#F5FBFA;--surface:#FFFFFF;--surface-2:#E7F4F2;--surface-sunk:#DCEDEA;
+  --accent:#91BDB7;--accent-strong:#356861;--accent-soft:#E6F2F0;--accent-2:#9CB8B5;--accent-2-soft:#EDF4F3;--focus:#356861;
+}
+[data-theme="dark"][data-palette="white"]{--bg:#1A1B18;--surface:#23251F;--surface-2:#272922;--surface-sunk:#1F201C;--accent:#AABAAE;--accent-strong:#C4D3C6;--accent-soft:#2C332E;--accent-2:#B5A9B7;--accent-2-soft:#322D33;--focus:#C4D3C6}
+[data-theme="dark"][data-palette="blush"]{--bg:#1D1A1C;--surface:#282126;--surface-2:#32282E;--surface-sunk:#2A2025;--accent:#D19AA9;--accent-strong:#F0C8D3;--accent-soft:#3A2D34;--accent-2:#C7AFC2;--accent-2-soft:#362E36;--focus:#F0C8D3}
+[data-theme="dark"][data-palette="lavender"]{--bg:#1C1A20;--surface:#27232D;--surface-2:#312B3A;--surface-sunk:#282330;--accent:#B7A1D4;--accent-strong:#D9C9F0;--accent-soft:#382F46;--accent-2:#B8ACC8;--accent-2-soft:#342F3E;--focus:#D9C9F0}
+[data-theme="dark"][data-palette="sage"]{--bg:#191D19;--surface:#222A22;--surface-2:#2A3529;--surface-sunk:#202820;--accent:#A6BE9F;--accent-strong:#C4D9BE;--accent-soft:#2E3A2C;--accent-2:#B1BDAE;--accent-2-soft:#30382F;--focus:#C4D9BE}
+[data-theme="dark"][data-palette="teal"]{--bg:#181D1D;--surface:#202A29;--surface-2:#293736;--surface-sunk:#1E2928;--accent:#91C5BE;--accent-strong:#B6E0DA;--accent-soft:#293B39;--accent-2:#A8C2C0;--accent-2-soft:#2C3939;--focus:#B6E0DA}
+
+.palette-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;max-width:700px}
+.palette-cards input{position:absolute;opacity:0;pointer-events:none}
+.palette-cards label{display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid var(--border-strong);border-radius:var(--r-lg);cursor:pointer;font-weight:500;font-size:13px;background:var(--surface)}
+.palette-cards input:checked+label{border-color:var(--accent-strong);box-shadow:0 0 0 1px var(--accent-strong)}
+.palette-cards input:focus-visible+label{outline:2px solid var(--focus);outline-offset:2px}
+.palette-swatch{height:36px;border-radius:8px;border:1px solid var(--border);display:flex;overflow:hidden}
+.palette-swatch span{flex:1}
+@media (max-width:720px){.palette-cards{grid-template-columns:repeat(2,minmax(0,1fr));max-width:420px}}
+
+/* Dashboard illustration: a local, flat SVG that recolours with the selected palette. */
+.dashboard-art{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);gap:24px;align-items:center;margin-bottom:20px;padding:22px 24px;background:color-mix(in srgb,var(--accent-soft) 70%,var(--surface));border-color:color-mix(in srgb,var(--accent-strong) 22%,var(--border));overflow:hidden}
+.dashboard-art-copy{max-width:48ch}
+.dashboard-art-copy h2{font-size:20px;margin-top:3px}
+.dashboard-art-copy p:last-child{color:var(--text-2);margin-top:7px}
+.dashboard-art-visual{min-height:148px;display:flex;align-items:center;justify-content:center}
+.dashboard-art-visual svg{display:block;width:min(100%,360px);height:auto;max-height:180px}
+.dashboard-art .art-primary{fill:var(--accent-strong)}
+.dashboard-art .art-secondary{fill:var(--accent)}
+.dashboard-art .art-soft{fill:var(--accent-soft)}
+.dashboard-art .art-surface{fill:var(--surface)}
+.dashboard-art .art-line{fill:none;stroke:var(--accent-strong);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dashboard-art .art-muted{fill:var(--text-2)}
+@media (max-width:719px){.dashboard-art{grid-template-columns:minmax(0,1fr);gap:10px;padding:18px}.dashboard-art-visual{min-height:112px;order:-1}.dashboard-art-visual svg{max-height:128px}.dashboard-art-copy h2{font-size:18px}}
+
+/* ==========================================================================
    Screen-Free Life
    ========================================================================== */
 .seg button{gap:6px}
@@ -678,6 +811,13 @@ dialog[open] .modal-inner{animation:pop .2s var(--ease)}
 .icon-pick label{width:40px;height:40px;border-radius:10px;border:1px solid var(--border-strong);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-2);background:var(--surface)}
 .icon-pick input:checked+label{border-color:var(--accent-strong);background:var(--accent-soft);color:var(--accent-strong);box-shadow:0 0 0 1px var(--accent-strong)}
 .icon-pick input:focus-visible+label{outline:2px solid var(--focus);outline-offset:2px}
+
+/* Hue accents for the library and planner */
+.act-card[data-hue]{box-shadow:var(--shadow)}
+.act-card[data-hue] .band{box-shadow:inset 0 3px 0 var(--h-solid)}
+.pi[data-hue]{background:var(--h-bg);border-color:var(--h-bd);border-left-color:var(--h-solid)}
+.pi.done[data-hue]{background:var(--surface);border-left-color:var(--success)}
+.pi.skipped[data-hue]{border-left-color:var(--border-strong)}
 </style>
 </head>
 <body>
@@ -1001,7 +1141,7 @@ const STARTER_CHALLENGES = [
 /* ==========================================================================
    State
    ========================================================================== */
-const defaultSettings = () => ({ theme: 'system', onboarded: false, createdAt: nowIso(), lastBackupAt: null, backupSnoozeUntil: null, showTips: true, dismissedTips: [], insightsRange: 12, goals: { activities: 5, minutes: 300 } });
+const defaultSettings = () => ({ theme: 'system', palette: 'white', onboarded: false, createdAt: nowIso(), lastBackupAt: null, backupSnoozeUntil: null, showTips: true, dismissedTips: [], insightsRange: 12, goals: { activities: 5, minutes: 300 } });
 let S = { settings: defaultSettings(), categories: DEFAULT_CATEGORIES.map(c => ({ ...c })), activities: [], plans: [], challenges: [], books: [], hobbies: [], hobbyLogs: [] };
 let persistState = { granted: null };
 async function loadState() {
@@ -1031,6 +1171,8 @@ try { syncChannel = new BroadcastChannel('attention-studio-' + APP.slug); } catc
 const findCategory = id => S.categories.find(c => c.id === id) || null;
 const catName = id => (findCategory(id) || { name: 'Other' }).name;
 const catIcon = id => (findCategory(id) || { icon: 'sparkles' }).icon;
+const CAT_HUE = { outdoor: 'sage', creative: 'terracotta', reading: 'indigo', personal: 'amber', social: 'rose', home: 'sky', physical: 'teal', relax: 'lavender', learning: 'indigo' };
+const hueOf = id => hueOfKey(id || 'other', CAT_HUE);
 const findActivity = id => S.activities.find(a => a.id === id) || null;
 const findPlan = id => S.plans.find(p => p.id === id) || null;
 const findChallenge = id => S.challenges.find(c => c.id === id) || null;
@@ -1237,17 +1379,18 @@ function drawCharts(root = document) {
   $$('.chart[data-chart]', root).forEach(el => {
     const spec = CHARTS.get(el.dataset.chart); if (!spec) return;
     const w = Math.max(240, Math.floor(el.clientWidth));
-    el.innerHTML = buildChartSvg(spec, w) + '<div class="chart-tip" aria-hidden="true"></div>';
-    bindChartTip(el, spec);
+    const hue = getComputedStyle(el).getPropertyValue('--h-solid').trim();
+    el.innerHTML = buildChartSvg(spec, w, hue) + '<div class="chart-tip" aria-hidden="true"></div>';
+    bindChartTip(el, spec, hue);
   });
 }
-function buildChartSvg(spec, W) {
+function buildChartSvg(spec, W, hue = '') {
   const H = spec.height || 220;
   const kind = spec.kind || 'num';
   const P = { l: 44, r: 10, t: 10, b: 26 };
   const iw = W - P.l - P.r, ih = H - P.t - P.b;
   const n = spec.labels.length;
-  const colors = { accent: cssVar('--accent'), accent2: cssVar('--accent-2'), text: cssVar('--text-2'), strong: cssVar('--accent-strong') };
+  const colors = { accent: hue || cssVar('--accent'), accent2: cssVar('--accent-2'), text: cssVar('--text-2'), strong: cssVar('--accent-strong') };
   let max = 0;
   for (let i = 0; i < n; i++) {
     if (spec.stacked) { const s = spec.series.reduce((a, se) => a + (se.values[i] || 0), 0); max = Math.max(max, s); }
@@ -1314,9 +1457,9 @@ function roundedTopRect(x, y, w, h, r) {
   if (r <= 0) return `M${x} ${y}h${w}v${h}h${-w}Z`;
   return `M${x} ${y + h}V${y + r}Q${x} ${y} ${x + r} ${y}H${x + w - r}Q${x + w} ${y} ${x + w} ${y + r}V${y + h}Z`;
 }
-function bindChartTip(el, spec) {
+function bindChartTip(el, spec, hue = '') {
   const tip = el.querySelector('.chart-tip');
-  const colors = { accent: cssVar('--accent'), accent2: cssVar('--accent-2'), text: cssVar('--text-2') };
+  const colors = { accent: hue || cssVar('--accent'), accent2: cssVar('--accent-2'), text: cssVar('--text-2') };
   el.querySelectorAll('.hit').forEach(r => {
     const show = () => {
       el.querySelectorAll('.hit.active').forEach(a => a.classList.remove('active'));
@@ -1343,7 +1486,7 @@ function sparkline(values, kind = 'dur') {
   let d = '', pen = false;
   values.forEach((v, i) => { if (v == null) { pen = false; return; } d += `${pen ? 'L' : 'M'}${X(i)} ${Y(v)} `; pen = true; });
   const last = pts[pts.length - 1];
-  return `<svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="var(--accent)" stroke-width="1.75" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(last[0])}" cy="${Y(last[1])}" r="1.8" fill="var(--accent-strong)"/></svg>`;
+  return `<svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="var(--h-solid,var(--accent))" stroke-width="1.75" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(last[0])}" cy="${Y(last[1])}" r="1.8" fill="var(--h-ink,var(--accent-strong))"/></svg>`;
 }
 function ring(pct, label, sub) {
   const r = 42, c = 2 * Math.PI * r;
@@ -1351,6 +1494,73 @@ function ring(pct, label, sub) {
 }
 let resizeTimer = null;
 window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => drawCharts(), 150); });
+
+
+/* ==========================================================================
+   Hue system: maps content to one of eight muted hues (see CSS data-hue).
+   ========================================================================== */
+const HUES = ['sage', 'indigo', 'amber', 'teal', 'rose', 'lavender', 'terracotta', 'sky'];
+function hueOfKey(key, map) {
+  if (map) { if (map[key]) return map[key]; for (const k in map) if (k.endsWith('-') && String(key).startsWith(k)) return map[k]; }
+  let h = 0; const s = String(key || '');
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  return HUES[h % HUES.length];
+}
+const HUE_GROUPS = ['.stats>.stat', '.metrics>.metric', '.today-stats>*', '.proj-stats>div', '.habit-stats>div', '.overview>div', '.suggestions>.suggestion'];
+function markScrollable(root) {
+  root.querySelectorAll('.table-wrap').forEach(w => {
+    if (w.scrollWidth > w.clientWidth + 1) { w.tabIndex = 0; w.setAttribute('role', 'region'); if (!w.hasAttribute('aria-label')) w.setAttribute('aria-label', 'Scrollable table'); }
+  });
+}
+function applyHues(root, map) {
+  markScrollable(root);
+  root.querySelectorAll('.card[aria-labelledby]:not(form):not([data-hue])').forEach(el => {
+    el.dataset.hue = hueOfKey(el.getAttribute('aria-labelledby'), map);
+  });
+  HUE_GROUPS.forEach(sel => {
+    root.querySelectorAll(sel).forEach((el, i) => { if (!el.dataset.hue) el.dataset.hue = HUES[i % HUES.length]; });
+  });
+}
+
+/* ============================================================================
+   Appearance presets and dashboard illustrations
+   ============================================================================ */
+const PALETTE_IDS = ['white', 'blush', 'lavender', 'sage', 'teal'];
+const PALETTES = {
+  white: { label: 'White', swatches: ['#FFFFFF', '#FAFAFA', '#A5B4AA', '#56615B'] },
+  blush: { label: 'Light pink', swatches: ['#FFF8FA', '#FFF0F4', '#D4A0AE', '#8A5367'] },
+  lavender: { label: 'Light purple', swatches: ['#FBF9FF', '#F2EEFB', '#B5A2D0', '#674F8C'] },
+  sage: { label: 'Light sage', swatches: ['#F7FBF5', '#EDF5EA', '#A6BBA1', '#50694B'] },
+  teal: { label: 'Light teal', swatches: ['#F5FBFA', '#E7F4F2', '#91BDB7', '#356861'] }
+};
+function paletteControls(selected = 'white') {
+  const value = PALETTE_IDS.includes(selected) ? selected : 'white';
+  return `<fieldset><legend class="label">Colour palette</legend><p class="hint" style="margin:4px 0 10px">Choose a calm colour family for the app. Text and status colours remain accessible.</p><div class="palette-cards">${PALETTE_IDS.map(id => { const p = PALETTES[id]; return `<div><input type="radio" name="palette" id="palette-${id}" value="${id}" ${value === id ? 'checked' : ''} data-change="palette"><label for="palette-${id}"><span class="palette-swatch" aria-hidden="true">${p.swatches.map(c => `<span style="background:${c}"></span>`).join('')}</span>${p.label}</label></div>`; }).join('')}</div></fieldset>`;
+}
+function dashboardArt(kind = 'focus') {
+  const copy = {
+    reset: ['Make room for what matters', 'Small changes add up. Notice your patterns, then choose one useful next step.'],
+    focus: ['Protect your next hour', 'Set the timer, clear the desk and give one thing your full attention.'],
+    menu: ['Keep better options close', 'A short list of worthwhile things makes the next choice easier.'],
+    habits: ['Build a rhythm that fits', 'Small, repeatable actions are easier to keep than perfect plans.'],
+    screen: ['Make room for offline time', 'Plan something real to look forward to, then let the screen wait.']
+  }[kind] || ['A calmer way to work', 'Make a little room for what matters today.'];
+  const art = {
+    reset: `<rect class="art-surface" x="36" y="25" width="84" height="122" rx="13"/><rect class="art-soft" x="45" y="38" width="66" height="80" rx="7"/><circle class="art-primary" cx="78" cy="129" r="5"/><path class="art-line" d="M165 126c15-23 31-30 49-28-8 18-20 30-45 34M174 124c9-8 18-14 31-20"/><path class="art-secondary" d="M191 65c11-8 21-7 29-3-3 12-10 21-25 25-7-6-8-13-4-22Z"/><path class="art-line" d="M75 69h27M75 82h19M75 95h28"/>`,
+    focus: `<rect class="art-soft" x="28" y="112" width="244" height="18" rx="9"/><rect class="art-surface" x="62" y="74" width="82" height="42" rx="8"/><circle class="art-primary" cx="103" cy="94" r="16"/><path class="art-line" d="M103 94V83M103 94l8 5M103 74v-7M178 110c6-25 18-34 31-40 2 19-3 35-26 46M181 105c12-10 23-15 35-18"/><path class="art-secondary" d="M198 52c9-5 17-3 23 2-5 9-12 14-23 14-5-5-5-10 0-16Z"/><path class="art-line" d="M57 112h172"/>`,
+    menu: `<rect class="art-soft" x="36" y="35" width="190" height="104" rx="16"/><rect class="art-surface" x="57" y="51" width="148" height="20" rx="6"/><rect class="art-secondary" x="57" y="80" width="66" height="42" rx="8"/><rect class="art-primary" x="133" y="80" width="72" height="42" rx="8"/><path class="art-line" d="M74 94h31M74 105h20M150 94h37M150 105h25"/><circle class="art-primary" cx="246" cy="38" r="13"/><path class="art-line" d="M246 29v18M237 38h18"/>`,
+    habits: `<path class="art-secondary" d="M91 129h83l-10 16H101Z"/><path class="art-line" d="M132 129V67M132 89c-19-15-36-12-46-2 14 17 29 19 46 13M132 76c17-17 34-19 46-10-11 19-27 24-46 20"/><circle class="art-primary" cx="132" cy="46" r="20"/><path class="art-surface art-line" d="m122 46 7 7 14-16"/><path class="art-soft" d="M48 139h168"/>`,
+    screen: `<path class="art-soft" d="m54 118 72-54 72 54-72 24Z"/><path class="art-surface art-line" d="m70 111 56-41 56 41-56 20Z"/><path class="art-primary" d="M127 79c12 8 19 17 21 27-11 3-21 0-29-8 0-8 2-14 8-19Z"/><path class="art-line" d="M126 80v38M90 103l36 15 36-15"/><circle class="art-secondary" cx="224" cy="39" r="16"/><path class="art-line" d="M224 15v-7M224 70v-7M200 39h-7M255 39h-7"/>`
+  }[kind] || '';
+  return `<section class="card dashboard-art" aria-labelledby="dashboard-art-title"><div class="dashboard-art-copy"><p class="eyebrow">Attention Studio</p><h2 id="dashboard-art-title">${esc(copy[0])}</h2><p>${esc(copy[1])}</p></div><div class="dashboard-art-visual"><svg viewBox="0 0 300 170" aria-hidden="true">${art}</svg></div></section>`;
+}
+
+function applyPalette() {
+  const value = PALETTE_IDS.includes(S.settings.palette) ? S.settings.palette : 'white';
+  S.settings.palette = value;
+  document.documentElement.setAttribute('data-palette', value);
+  try { localStorage.setItem('as.' + APP.slug + '.palette', value); } catch (e) { /* storage not available */ }
+}
 
 </script>
 <script>
@@ -1386,6 +1596,7 @@ function renderChrome() {
 function currentRoute() { const h = location.hash.replace(/^#\/?/, ''); const [view, ...params] = h.split('/').map(decodeURIComponent); return { view: VIEWS[view] ? view : 'dashboard', params }; }
 function focusKey(el) { if (!el || el === document.body) return null; if (el.id) return '#' + el.id; if (el.dataset && el.dataset.action) return [el.dataset.action, el.dataset.id || '', el.dataset.k || '', el.dataset.v || '', el.dataset.date || ''].join('|'); return null; }
 function findByKey(key, root) { if (!key) return null; if (key.startsWith('#')) return document.getElementById(key.slice(1)); return $$('[data-action]', root).find(e => focusKey(e) === key) || null; }
+const HUE_CARDS = { 'td-h': 'sage', 'up-h': 'sky', 'sd-h': 'teal', 'sc-h': 'amber', 'ch-h': 'indigo', 'gl-h': 'terracotta', 'rc-h': 'rose', 'rd-h': 'lavender', 'i1': 'sage', 'i2': 'indigo', 'i3': 'teal', 'i4': 'amber', 'i5': 'rose', 'i6': 'terracotta', 'i7': 'lavender', 'c-': 'indigo', 'hb-': 'terracotta', 'b-': 'sky' };
 function render({ focusTitle = false } = {}) {
   const r = currentRoute(); const main = $('#main');
   const ae = document.activeElement; const key = ae && main.contains(ae) ? focusKey(ae) : null;
@@ -1393,6 +1604,7 @@ function render({ focusTitle = false } = {}) {
   let html;
   try { html = VIEWS[r.view].render(r.params); } catch (e) { console.error(e); html = emptyState({ iconName: 'alert', title: 'Something went wrong showing this page', text: esc(e.message) + '. Your data has not been changed. Try another page or reload.' }); }
   main.innerHTML = html;
+  applyHues(main, HUE_CARDS);
   $$('[data-nav]').forEach(a => { if (a.dataset.nav === r.view || (a.dataset.nav === 'more' && !TABBAR[r.view])) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   const navItem = NAV.find(n => n.id === r.view); document.title = `${navItem ? navItem.label : 'Dashboard'} · Screen-Free Life`;
   renderChrome(); drawCharts(main);
@@ -1425,6 +1637,7 @@ VIEWS.dashboard = {
     const t = todayStr(); const ws = weekStart(t); const wk = weekStats(ws); const g = S.settings.goals;
     let html = pageHeader({ eyebrow: esc(fmtLong(t)), title: 'Today', lede: 'Your offline plans and progress. A balance, not a ban: plan the time you want away from screens.', actions: `<a class="btn btn-secondary" href="#/library">${icon('library')}Find an activity</a><button type="button" class="btn btn-primary" data-action="new-plan" data-date="${t}">${icon('plus')}Plan something</button>` });
     html += backupReminder();
+    html += dashboardArt('screen');
     if (!S.plans.length && !S.books.length && !S.hobbies.length && !S.challenges.length) html += `<section class="card" style="margin-bottom:20px">${emptyState({ iconName: 'planner', title: 'Plan your first offline activity', text: 'Browse the activity library and add something to this week, or add a book you’re reading. Everything here comes from what you plan and record.', actions: `<a class="btn btn-primary" href="#/library">${icon('library')}Browse activities</a><button type="button" class="btn btn-secondary" data-action="load-sample">${icon('layers')}Explore with sample data</button>` })}</section>`;
     const today = plansOn(t).filter(p => p.status !== 'skipped');
     const upcoming = S.plans.filter(p => p.date > t && p.date <= addDays(t, 7) && p.status === 'planned').sort((a, b) => (a.date + (a.time || '99')).localeCompare(b.date + (b.time || '99'))).slice(0, 6);
@@ -1455,7 +1668,7 @@ VIEWS.dashboard = {
    ========================================================================== */
 function activityCard(a) {
   const name = esc(a.name);
-  return `<article class="card act-card" aria-labelledby="a-${a.id}"><div class="band"><span class="cat-badge sm">${icon(catIcon(a.category))}</span><span class="cn">${esc(catName(a.category))}</span><span class="dur">${esc(fmtMin(a.durationMin))}</span></div>
+  return `<article class="card act-card" data-hue="${hueOf(a.category)}" aria-labelledby="a-${a.id}"><div class="band"><span class="cat-badge sm">${icon(catIcon(a.category))}</span><span class="cn">${esc(catName(a.category))}</span><span class="dur">${esc(fmtMin(a.durationMin))}</span></div>
     <div class="body"><h3 id="a-${a.id}">${name} ${sampleBadge(a)}</h3>${a.description ? `<p class="d">${esc(a.description)}</p>` : ''}
       <div class="tags"><span class="tag">${icon(a.setting === 'outdoor' ? 'tree' : 'home')}${esc(SETTING[a.setting])}</span><span class="tag">${icon(a.company === 'solo' ? 'focus' : 'users')}${esc(COMPANY[a.company])}</span></div>
       ${a.materials ? `<p class="mat">${icon('layers')}<span><span class="sr-only">Materials: </span>${esc(a.materials)}</span></p>` : ''}</div>
@@ -1468,7 +1681,7 @@ VIEWS.library = {
     const q = UI.libSearch.trim().toLowerCase();
     const base = S.activities.filter(a => (UI.libSetting === 'all' || a.setting === UI.libSetting || a.setting === 'either') && (UI.libCompany === 'all' || a.company === UI.libCompany || a.company === 'either') && (!UI.libMaxMin || a.durationMin <= UI.libMaxMin) && (!q || [a.name, a.description, a.materials, catName(a.category)].some(x => (x || '').toLowerCase().includes(q))));
     const list = base.filter(a => UI.libCat === 'all' || a.category === UI.libCat).sort((a, b) => a.name.localeCompare(b.name));
-    html += `<div class="chip-row" role="group" aria-label="Category" style="margin-bottom:14px"><button type="button" class="chip" data-action="lib-cat" data-v="all" aria-pressed="${UI.libCat === 'all'}">All <span class="n">${base.length}</span></button>${S.categories.map(c => `<button type="button" class="chip" data-action="lib-cat" data-v="${c.id}" aria-pressed="${UI.libCat === c.id}">${icon(c.icon)}${esc(c.name)} <span class="n">${base.filter(a => a.category === c.id).length}</span></button>`).join('')}</div>`;
+    html += `<div class="chip-row" role="group" aria-label="Category" style="margin-bottom:14px"><button type="button" class="chip" data-action="lib-cat" data-v="all" aria-pressed="${UI.libCat === 'all'}">All <span class="n">${base.length}</span></button>${S.categories.map(c => `<button type="button" class="chip" data-hue="${hueOf(c.id)}" data-action="lib-cat" data-v="${c.id}" aria-pressed="${UI.libCat === c.id}">${icon(c.icon)}${esc(c.name)} <span class="n">${base.filter(a => a.category === c.id).length}</span></button>`).join('')}</div>`;
     const sel = (id, label, change, value, opts) => `<label class="sr-only" for="${id}">${label}</label><select class="select" id="${id}" style="width:auto" data-change="${change}">${opts.map(([v, l]) => `<option value="${v}" ${String(value) === String(v) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
     html += `<div class="filters" role="search"><div class="search"><label class="sr-only" for="lib-search">Search activities</label>${icon('search')}<input class="input" id="lib-search" type="search" placeholder="Search names, descriptions, materials" value="${esc(UI.libSearch)}" data-input="lib-search"></div>
       ${sel('lf-set', 'Indoors or outdoors', 'lib-setting', UI.libSetting, [['all', 'Indoors or out'], ['indoor', 'Indoors'], ['outdoor', 'Outdoors']])}${sel('lf-comp', 'Solo or group', 'lib-company', UI.libCompany, [['all', 'Solo or group'], ['solo', 'Solo'], ['group', 'Group']])}${sel('lf-dur', 'Length', 'lib-dur', UI.libMaxMin, [[0, 'Any length'], [30, 'Up to 30 min'], [60, 'Up to 1 hour'], [120, 'Up to 2 hours']])}</div>`;
@@ -1476,7 +1689,7 @@ VIEWS.library = {
     html += `<p class="count-line" aria-live="polite">${plural(list.length, 'activity', 'activities')}${missing ? ` · <button type="button" class="btn btn-ghost btn-sm" style="min-height:26px;padding:0 6px" data-action="add-starters">Restore ${plural(missing, 'starter activity', 'starter activities')}</button>` : ''}</p>`;
     const grouped = UI.libCat === 'all' ? S.categories.map(c => ({ c, items: list.filter(a => a.category === c.id) })).filter(g => g.items.length) : null;
     if (grouped) { const orphans = list.filter(a => !findCategory(a.category)); if (orphans.length) grouped.push({ c: { id: 'none', name: 'Other', icon: 'sparkles' }, items: orphans }); }
-    html += list.length ? (grouped ? grouped.map(g => `<section class="section" style="margin-top:22px" aria-labelledby="lg-${g.c.id}"><div class="section-head"><div class="row"><span class="cat-badge sm">${icon(g.c.icon)}</span><h2 id="lg-${g.c.id}">${esc(g.c.name)}</h2></div><p>${plural(g.items.length, 'activity', 'activities')}</p></div><div class="lib-grid">${g.items.map(activityCard).join('')}</div></section>`).join('') : `<div class="lib-grid">${list.map(activityCard).join('')}</div>`) : `<section class="card">${emptyState({ iconName: 'search', title: 'No activities match', text: 'Try a different search or filter, or add your own.', compact: true, actions: `<button type="button" class="btn btn-secondary btn-sm" data-action="new-activity">${icon('plus')}New activity</button>` })}</section>`;
+    html += list.length ? (grouped ? grouped.map(g => `<section class="section" style="margin-top:22px" aria-labelledby="lg-${g.c.id}"><div class="section-head"><div class="row"><span class="cat-badge sm" data-hue="${hueOf(g.c.id)}">${icon(g.c.icon)}</span><h2 id="lg-${g.c.id}">${esc(g.c.name)}</h2></div><p>${plural(g.items.length, 'activity', 'activities')}</p></div><div class="lib-grid">${g.items.map(activityCard).join('')}</div></section>`).join('') : `<div class="lib-grid">${list.map(activityCard).join('')}</div>`) : `<section class="card">${emptyState({ iconName: 'search', title: 'No activities match', text: 'Try a different search or filter, or add your own.', compact: true, actions: `<button type="button" class="btn btn-secondary btn-sm" data-action="new-activity">${icon('plus')}New activity</button>` })}</section>`;
     return html;
   }
 };
@@ -1497,7 +1710,7 @@ VIEWS.planner = {
     html += `<div class="week" role="list" aria-label="Days of the week">${days.map(d => { const items = plansOn(d); const mins = items.reduce((n, p) => n + (p.durationMin || 0), 0); const done = items.filter(p => p.status === 'done').length;
       return `<section class="day-col ${d === t ? 'is-today' : ''} ${d < t ? 'past' : ''}" role="listitem" data-drop="${d}" aria-labelledby="dh-${d}" ${d === t ? 'aria-current="date"' : ''}>
         <button type="button" class="dh" id="dh-${d}" data-action="select-day" data-date="${d}" aria-pressed="${d === UI.day}" aria-label="${esc(fmtLong(d))}, ${plural(items.length, 'plan')}${items.length ? `, ${done} done` : ''}"><span class="w">${DOW[dowOf(d)]}</span><span class="n">${parseYmd(d).getDate()}</span><span class="m">${items.length ? `${done}/${items.length} · ${esc(fmtHrs(mins))}` : ''}</span></button>
-        <div class="day-items">${items.map(p => `<div class="pi ${p.status}" draggable="true" data-drag="${p.id}"><button type="button" class="tick" data-action="plan-toggle" data-id="${p.id}" aria-pressed="${p.status === 'done'}" aria-label="${p.status === 'done' ? 'Mark not done' : 'Mark done'}: ${esc(p.title)}">${icon('check')}</button><div><p class="t">${esc(p.title)}</p><p class="s">${p.time ? esc(fmtTime(p.time)) + ' · ' : ''}${esc(fmtMin(p.durationMin))}${p.status === 'skipped' ? ' · skipped' : ''}${p.notes ? ' · note' : ''}${p.sample ? ' · sample' : ''}</p></div><button type="button" class="open" data-action="edit-plan" data-id="${p.id}" aria-label="Open ${esc(p.title)}: edit, reschedule or remove"></button></div>`).join('')}</div>
+        <div class="day-items">${items.map(p => `<div class="pi ${p.status}" data-hue="${hueOf(planCat(p))}" draggable="true" data-drag="${p.id}"><button type="button" class="tick" data-action="plan-toggle" data-id="${p.id}" aria-pressed="${p.status === 'done'}" aria-label="${p.status === 'done' ? 'Mark not done' : 'Mark done'}: ${esc(p.title)}">${icon('check')}</button><div><p class="t">${esc(p.title)}</p><p class="s">${p.time ? esc(fmtTime(p.time)) + ' · ' : ''}${esc(fmtMin(p.durationMin))}${p.status === 'skipped' ? ' · skipped' : ''}${p.notes ? ' · note' : ''}${p.sample ? ' · sample' : ''}</p></div><button type="button" class="open" data-action="edit-plan" data-id="${p.id}" aria-label="Open ${esc(p.title)}: edit, reschedule or remove"></button></div>`).join('')}</div>
         <button type="button" class="add-slot" data-action="new-plan" data-date="${d}" aria-label="Add a plan on ${esc(fmtLong(d))}">${icon('plus')}Add</button></section>`; }).join('')}</div>`;
     const dayItems = plansOn(UI.day);
     html += `<section class="card section" style="margin-top:20px" aria-labelledby="sd-h"><div class="card-head"><div><h2 id="sd-h">${esc(fmtLong(UI.day))}</h2><p>${dayItems.length ? plural(dayItems.length, 'plan') : 'Nothing planned'}</p></div><button type="button" class="btn btn-secondary btn-sm" data-action="new-plan" data-date="${UI.day}">${icon('plus')}Add</button></div>${dayItems.length ? dayItems.map(p => planRow(p)).join('') : emptyState({ iconName: 'planner', title: 'Nothing planned for this day', text: 'Add something from your library or type your own.', compact: true })}</section>`;
@@ -1536,13 +1749,14 @@ VIEWS.challenges = {
 /* ==========================================================================
    Reading list
    ========================================================================== */
-const COVER_TONES = ['#5F6B5D', '#7D6F5E', '#4E5A63', '#6B5B63', '#56665A', '#7A6A4F', '#5C5F6E', '#68705A'];
-function coverColor(b) { let h = 0; for (const ch of (b.title || '') + (b.author || '')) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return COVER_TONES[h % COVER_TONES.length]; }
+const COVER_TONES = { sage: '#4C6B43', terracotta: '#A24F2B', indigo: '#4C5BAD', teal: '#2F6F67', rose: '#A8465F', amber: '#86641A', lavender: '#7152AE', sky: '#2F6FA6' };
+const bookHue = b => hueOfKey((b.title || '') + (b.author || ''));
+function coverColor(b) { return COVER_TONES[bookHue(b)]; }
 function stars(n) { return n ? `<span class="stars" role="img" aria-label="Rated ${n} out of 5">${[1, 2, 3, 4, 5].map(i => `<span class="${i <= n ? 'on' : 'off'}">${icon('star')}</span>`).join('')}</span>` : ''; }
 function bookCard(b) {
   const name = esc(b.title); const pct = Math.round(bookPct(b) * 100);
   const dates = [b.startDate ? `Started ${fmtShort(b.startDate)}` : '', b.finishDate ? `Finished ${fmtShort(b.finishDate)}` : ''].filter(Boolean).join(' · ');
-  return `<article class="card book" aria-labelledby="b-${b.id}"><div class="cover" style="background:${coverColor(b)}" aria-hidden="true"><span class="ct">${esc(b.title)}</span><span class="ca">${esc(b.author || '')}</span></div>
+  return `<article class="card book" data-hue="${bookHue(b)}" aria-labelledby="b-${b.id}"><div class="cover" style="background:${coverColor(b)}" aria-hidden="true"><span class="ct">${esc(b.title)}</span><span class="ca">${esc(b.author || '')}</span></div>
     <div style="min-width:0"><h3 id="b-${b.id}">${name} ${sampleBadge(b)}</h3><p class="au">${esc(b.author || 'Unknown author')}</p>
       <div class="meta"><span class="pill ${b.status === 'reading' ? 'pill-accent' : b.status === 'finished' ? 'pill-success' : ''}">${esc(BOOK_STATUS[b.status])}</span>${stars(b.rating)}</div>
       ${b.status === 'reading' || b.status === 'paused' ? `<div class="bar-row" style="margin-top:12px"><span class="caption">${b.totalPages ? `Page ${bookPages(b)} of ${b.totalPages}` : `${bookPages(b)} pages read`}</span><span class="val">${b.totalPages ? pct + '%' : ''}</span><div class="bar" role="progressbar" aria-label="${name} progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><span style="width:${pct}%"></span></div></div>
@@ -1578,7 +1792,7 @@ VIEWS.hobbies = {
     html += `<div class="items">${S.hobbies.slice().sort((a, b) => (hobbyStats(b).last || '').localeCompare(hobbyStats(a).last || '')).map(h => {
       const all = hobbyStats(h), m = hobbyStats(h, m30, t); const name = esc(h.name); const ent = hobbyEntries(h).slice(0, 3);
       const goalPct = h.goalMinutes ? Math.min(1, hobbyStats(h, weekStart(t), addDays(weekStart(t), 6)).minutes / h.goalMinutes) : null;
-      return `<article class="card item" aria-labelledby="hb-${h.id}"><div class="item-head"><span class="cat-badge">${icon(catIcon(h.category))}</span><div class="grow"><h3 id="hb-${h.id}">${name} ${sampleBadge(h)}</h3><p>${esc(catName(h.category))}</p></div><div class="item-actions"><button type="button" class="icon-btn" data-action="edit-hobby" data-id="${h.id}" aria-label="Edit ${name}">${icon('edit')}</button><button type="button" class="icon-btn" data-action="delete-hobby" data-id="${h.id}" aria-label="Delete ${name}">${icon('trash')}</button></div></div>
+      return `<article class="card item" data-hue="${hueOf(h.category)}" aria-labelledby="hb-${h.id}"><div class="item-head"><span class="cat-badge">${icon(catIcon(h.category))}</span><div class="grow"><h3 id="hb-${h.id}">${name} ${sampleBadge(h)}</h3><p>${esc(catName(h.category))}</p></div><div class="item-actions"><button type="button" class="icon-btn" data-action="edit-hobby" data-id="${h.id}" aria-label="Edit ${name}">${icon('edit')}</button><button type="button" class="icon-btn" data-action="delete-hobby" data-id="${h.id}" aria-label="Delete ${name}">${icon('trash')}</button></div></div>
         <div class="habit-stats" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">${[['Time invested', fmtHrs(all.minutes)], ['Last 30 days', fmtHrs(m.minutes)], ['Last session', all.last ? relDay(all.last) : '—']].map(([k, v]) => `<div style="padding:10px 12px;background:var(--surface-sunk);border-radius:var(--r-md);border:1px solid var(--border)"><p class="caption">${k}</p><p style="font-weight:600;font-variant-numeric:tabular-nums">${esc(v)}</p></div>`).join('')}</div>
         ${h.goal ? `<p style="font-size:14px"><strong>Goal:</strong> ${esc(h.goal)}</p>` : ''}${goalPct != null ? `<div class="bar-row"><span class="caption">This week</span><span class="val">${esc(fmtMin(hobbyStats(h, weekStart(t), addDays(weekStart(t), 6)).minutes))} of ${esc(fmtMin(h.goalMinutes))}</span><div class="bar ${goalPct >= 1 ? 'done' : ''}" role="progressbar" aria-label="${name} weekly time" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(goalPct * 100)}"><span style="width:${round(goalPct * 100, 1)}%"></span></div></div>` : ''}
         ${h.notes ? `<p class="caption" style="white-space:pre-wrap">${esc(h.notes)}</p>` : ''}
@@ -1647,8 +1861,9 @@ VIEWS.settings = {
       <section class="settings-grid" aria-labelledby="set-g"><div><h2 id="set-g">Weekly goals</h2><p class="desc">What you’d like to fit into a week. Shown on the dashboard and in Insights.</p></div>
         <form data-form="goals" novalidate><div class="form-grid two"><div class="field"><label for="g-act">Offline activities a week</label><input class="input tnum" id="g-act" name="activities" type="number" min="1" max="100" step="1" value="${st.goals.activities}"></div><div class="field"><label for="g-min">Time offline a week (minutes)</label><input class="input tnum" id="g-min" name="minutes" type="number" min="10" max="10000" step="10" value="${st.goals.minutes}"></div></div><button type="submit" class="btn btn-primary" style="margin-top:12px">Save goals</button></form></section>
       <section class="settings-grid" aria-labelledby="set-cat"><div><h2 id="set-cat">Categories</h2><p class="desc">Used for activities, plans and hobbies.</p></div>
-        <div>${S.categories.map(c => `<div class="cat-row"><span class="cat-badge sm">${icon(c.icon)}</span><div class="grow"><p style="font-weight:500">${esc(c.name)}</p><p class="caption">${plural(S.activities.filter(a => a.category === c.id).length, 'activity', 'activities')}</p></div><button type="button" class="icon-btn" data-action="edit-category" data-id="${c.id}" aria-label="Edit ${esc(c.name)}">${icon('edit')}</button><button type="button" class="icon-btn" data-action="delete-category" data-id="${c.id}" aria-label="Delete ${esc(c.name)}" ${S.categories.length <= 1 ? 'disabled' : ''}>${icon('trash')}</button></div>`).join('')}<button type="button" class="btn btn-secondary" style="margin-top:12px" data-action="new-category">${icon('plus')}Add category</button></div></section>
+        <div>${S.categories.map(c => `<div class="cat-row"><span class="cat-badge sm" data-hue="${hueOf(c.id)}">${icon(c.icon)}</span><div class="grow"><p style="font-weight:500">${esc(c.name)}</p><p class="caption">${plural(S.activities.filter(a => a.category === c.id).length, 'activity', 'activities')}</p></div><button type="button" class="icon-btn" data-action="edit-category" data-id="${c.id}" aria-label="Edit ${esc(c.name)}">${icon('edit')}</button><button type="button" class="icon-btn" data-action="delete-category" data-id="${c.id}" aria-label="Delete ${esc(c.name)}" ${S.categories.length <= 1 ? 'disabled' : ''}>${icon('trash')}</button></div>`).join('')}<button type="button" class="btn btn-secondary" style="margin-top:12px" data-action="new-category">${icon('plus')}Add category</button></div></section>
       <section class="settings-grid" aria-labelledby="set-ap"><div><h2 id="set-ap">Appearance</h2><p class="desc">“Match system” follows your device setting.</p></div><fieldset><legend class="sr-only">Theme</legend><div class="radio-cards">${theme('light', 'Light', '<span style="background:#F7F5F0"></span><span style="background:#FFFFFF"></span><span style="background:#899687"></span>')}${theme('dark', 'Dark', '<span style="background:#1A1B18"></span><span style="background:#23251F"></span><span style="background:#8F9C8C"></span>')}${theme('system', 'Match system', '<span style="background:#F7F5F0"></span><span style="background:#1A1B18"></span><span style="background:#899687"></span>')}</div></fieldset></section>
+      <section class="settings-grid" aria-labelledby="set-pal"><div><h2 id="set-pal">Colour palette</h2><p class="desc">Choose a calm colour family for the app.</p></div>${paletteControls(st.palette)}</section>
       <section class="settings-grid" aria-labelledby="set-gd"><div><h2 id="set-gd">Guidance</h2><p class="desc">Page tips and the welcome guide.</p></div><div class="stack"><label class="check"><input type="checkbox" ${st.showTips ? 'checked' : ''} data-change="show-tips"><span>Show page tips</span></label><div class="row-wrap"><button type="button" class="btn btn-secondary" data-action="show-onboarding">Show welcome guide</button>${st.dismissedTips.length ? `<button type="button" class="btn btn-ghost" data-action="restore-tips">Restore ${plural(st.dismissedTips.length, 'dismissed tip')}</button>` : ''}</div></div></section>
       <section class="settings-grid" aria-labelledby="set-dt"><div><h2 id="set-dt">Your data</h2><p class="desc">Back up regularly. A backup is a single file you can keep anywhere.</p></div>
         <div class="stack"><dl class="kv"><dt>Stored in</dt><dd>${esc(BACKEND_LABEL[b])}${b === 'memory' ? ' <span class="pill pill-warn">Not saved</span>' : ''}</dd><dt>Persistent storage</dt><dd>${persistState.granted === true ? 'Granted. The browser won’t clear this data to free up space.' : persistState.granted === false ? `Not granted. The browser may clear data if the device runs low on space.${navigator.storage && navigator.storage.persist ? ' <button type="button" class="btn btn-ghost btn-sm" data-action="request-persist">Ask the browser to keep it</button>' : ''}` : 'Not supported by this browser'}</dd>
@@ -1879,7 +2094,7 @@ async function resetAll() {
   applyTheme(); location.hash = '#/dashboard'; render(); toast('All data has been deleted.', { type: 'success' }); openOnboarding();
 }
 const darkMq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
-function applyTheme() { const t = S.settings.theme; const dark = t === 'dark' || (t === 'system' && darkMq && darkMq.matches); document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light'); try { localStorage.setItem('as.' + APP.slug + '.theme', t); } catch (e) { /* storage not available */ } }
+function applyTheme() { const t = S.settings.theme; const dark = t === 'dark' || (t === 'system' && darkMq && darkMq.matches); document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light'); applyPalette(); try { localStorage.setItem('as.' + APP.slug + '.theme', t); } catch (e) { /* storage not available */ } }
 if (darkMq && darkMq.addEventListener) darkMq.addEventListener('change', () => { if (S.settings.theme === 'system') { applyTheme(); drawCharts(); } });
 
 /* ==========================================================================
@@ -1956,6 +2171,7 @@ const CHANGES = {
   'challenge-sync': el => syncChallenge(el.form || el.closest('form')),
   'star-pick': el => { const n = +el.value; $$('.star-pick label', el.form).forEach((l, i) => l.classList.toggle('on', i < n)); },
   'theme': async el => { S.settings.theme = el.value; applyTheme(); await persist('settings'); drawCharts(); },
+  'palette': async el => { S.settings.palette = el.value; applyPalette(); await persist('settings'); drawCharts(); },
   'show-tips': async el => { S.settings.showTips = el.checked; await persist('settings'); toast(el.checked ? 'Page tips turned on.' : 'Page tips turned off.'); },
   'import-mode': el => { const w = $('#import-warn'); if (w) w.hidden = el.value !== 'replace'; }
 };
