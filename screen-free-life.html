@@ -379,6 +379,7 @@ form.card{align-self:start}
 .table tbody th{font-weight:500}
 .table td.n,.table th.n{text-align:right;font-variant-numeric:tabular-nums}
 .table tr:last-child td{border-bottom:0}
+.table td.n:last-child,.table th.n:last-child{white-space:normal}
 .change-good{color:var(--success);font-weight:500}
 .change-neutral{color:var(--text-2)}
 
@@ -1452,7 +1453,13 @@ function hueOfKey(key, map) {
   return HUES[h % HUES.length];
 }
 const HUE_GROUPS = ['.stats>.stat', '.metrics>.metric', '.today-stats>*', '.proj-stats>div', '.habit-stats>div', '.overview>div', '.suggestions>.suggestion'];
+function markScrollable(root) {
+  root.querySelectorAll('.table-wrap').forEach(w => {
+    if (w.scrollWidth > w.clientWidth + 1) { w.tabIndex = 0; w.setAttribute('role', 'region'); if (!w.hasAttribute('aria-label')) w.setAttribute('aria-label', 'Scrollable table'); }
+  });
+}
 function applyHues(root, map) {
+  markScrollable(root);
   root.querySelectorAll('.card[aria-labelledby]:not(form):not([data-hue])').forEach(el => {
     el.dataset.hue = hueOfKey(el.getAttribute('aria-labelledby'), map);
   });
