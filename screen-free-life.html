@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='8' fill='%235F6B5D'/%3E%3Ccircle cx='14' cy='14' r='7' fill='none' stroke='%23F7F5F0' stroke-width='1.8'/%3E%3Ccircle cx='14' cy='14' r='2.4' fill='%23F7F5F0'/%3E%3C/svg%3E">
 <script>
 /* Apply saved theme before first paint to avoid a flash. */
-(function(){try{var t=localStorage.getItem('as.screen-free-life.theme')||'system';var d=t==='dark'||(t==='system'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');}catch(e){}})();
+(function(){try{var t=localStorage.getItem('as.screen-free-life.theme')||'system';var p=localStorage.getItem('as.screen-free-life.palette')||'white';var d=t==='dark'||(t==='system'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');document.documentElement.setAttribute('data-palette',/^(white|blush|lavender|sage|teal)$/.test(p)?p:'white');}catch(e){}})();
 </script>
 <style>
 /* ==========================================================================
@@ -620,6 +620,60 @@ dialog[open] .modal-inner{animation:pop .2s var(--ease)}
 .tabbar>a[aria-current="page"]{color:var(--h-ink)}
 .tabbar>a[aria-current="page"] .ic{color:var(--h-ink)}
 
+/* ============================================================================
+   User-selectable colour palettes
+   Presets keep the interface readable while letting each person choose a mood.
+   ============================================================================ */
+[data-palette="white"]{
+  --bg:#FFFFFF;--surface:#FFFFFF;--surface-2:#FAFAFA;--surface-sunk:#F2F2F2;
+  --accent:#A5B4AA;--accent-strong:#56615B;--accent-soft:#EDF1EE;--accent-2:#A9A0B0;--accent-2-soft:#F1EEF3;--focus:#56615B;
+}
+[data-palette="blush"]{
+  --bg:#FFF8FA;--surface:#FFFFFF;--surface-2:#FFF0F4;--surface-sunk:#FBE8EE;
+  --accent:#D4A0AE;--accent-strong:#8A5367;--accent-soft:#FCECEF;--accent-2:#BCA3B3;--accent-2-soft:#F5EDF2;--focus:#8A5367;
+}
+[data-palette="lavender"]{
+  --bg:#FBF9FF;--surface:#FFFFFF;--surface-2:#F2EEFB;--surface-sunk:#EAE4F5;
+  --accent:#B5A2D0;--accent-strong:#674F8C;--accent-soft:#F0EBF7;--accent-2:#A9A0C0;--accent-2-soft:#F1EEF7;--focus:#674F8C;
+}
+[data-palette="sage"]{
+  --bg:#F7FBF5;--surface:#FFFFFF;--surface-2:#EDF5EA;--surface-sunk:#E3EDE0;
+  --accent:#A6BBA1;--accent-strong:#50694B;--accent-soft:#EAF1E8;--accent-2:#A9B5A4;--accent-2-soft:#EFF3ED;--focus:#50694B;
+}
+[data-palette="teal"]{
+  --bg:#F5FBFA;--surface:#FFFFFF;--surface-2:#E7F4F2;--surface-sunk:#DCEDEA;
+  --accent:#91BDB7;--accent-strong:#356861;--accent-soft:#E6F2F0;--accent-2:#9CB8B5;--accent-2-soft:#EDF4F3;--focus:#356861;
+}
+[data-theme="dark"][data-palette="white"]{--bg:#1A1B18;--surface:#23251F;--surface-2:#272922;--surface-sunk:#1F201C;--accent:#AABAAE;--accent-strong:#C4D3C6;--accent-soft:#2C332E;--accent-2:#B5A9B7;--accent-2-soft:#322D33;--focus:#C4D3C6}
+[data-theme="dark"][data-palette="blush"]{--bg:#1D1A1C;--surface:#282126;--surface-2:#32282E;--surface-sunk:#2A2025;--accent:#D19AA9;--accent-strong:#F0C8D3;--accent-soft:#3A2D34;--accent-2:#C7AFC2;--accent-2-soft:#362E36;--focus:#F0C8D3}
+[data-theme="dark"][data-palette="lavender"]{--bg:#1C1A20;--surface:#27232D;--surface-2:#312B3A;--surface-sunk:#282330;--accent:#B7A1D4;--accent-strong:#D9C9F0;--accent-soft:#382F46;--accent-2:#B8ACC8;--accent-2-soft:#342F3E;--focus:#D9C9F0}
+[data-theme="dark"][data-palette="sage"]{--bg:#191D19;--surface:#222A22;--surface-2:#2A3529;--surface-sunk:#202820;--accent:#A6BE9F;--accent-strong:#C4D9BE;--accent-soft:#2E3A2C;--accent-2:#B1BDAE;--accent-2-soft:#30382F;--focus:#C4D9BE}
+[data-theme="dark"][data-palette="teal"]{--bg:#181D1D;--surface:#202A29;--surface-2:#293736;--surface-sunk:#1E2928;--accent:#91C5BE;--accent-strong:#B6E0DA;--accent-soft:#293B39;--accent-2:#A8C2C0;--accent-2-soft:#2C3939;--focus:#B6E0DA}
+
+.palette-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;max-width:700px}
+.palette-cards input{position:absolute;opacity:0;pointer-events:none}
+.palette-cards label{display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid var(--border-strong);border-radius:var(--r-lg);cursor:pointer;font-weight:500;font-size:13px;background:var(--surface)}
+.palette-cards input:checked+label{border-color:var(--accent-strong);box-shadow:0 0 0 1px var(--accent-strong)}
+.palette-cards input:focus-visible+label{outline:2px solid var(--focus);outline-offset:2px}
+.palette-swatch{height:36px;border-radius:8px;border:1px solid var(--border);display:flex;overflow:hidden}
+.palette-swatch span{flex:1}
+@media (max-width:720px){.palette-cards{grid-template-columns:repeat(2,minmax(0,1fr));max-width:420px}}
+
+/* Dashboard illustration: a local, flat SVG that recolours with the selected palette. */
+.dashboard-art{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);gap:24px;align-items:center;margin-bottom:20px;padding:22px 24px;background:color-mix(in srgb,var(--accent-soft) 70%,var(--surface));border-color:color-mix(in srgb,var(--accent-strong) 22%,var(--border));overflow:hidden}
+.dashboard-art-copy{max-width:48ch}
+.dashboard-art-copy h2{font-size:20px;margin-top:3px}
+.dashboard-art-copy p:last-child{color:var(--text-2);margin-top:7px}
+.dashboard-art-visual{min-height:148px;display:flex;align-items:center;justify-content:center}
+.dashboard-art-visual svg{display:block;width:min(100%,360px);height:auto;max-height:180px}
+.dashboard-art .art-primary{fill:var(--accent-strong)}
+.dashboard-art .art-secondary{fill:var(--accent)}
+.dashboard-art .art-soft{fill:var(--accent-soft)}
+.dashboard-art .art-surface{fill:var(--surface)}
+.dashboard-art .art-line{fill:none;stroke:var(--accent-strong);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dashboard-art .art-muted{fill:var(--text-2)}
+@media (max-width:719px){.dashboard-art{grid-template-columns:minmax(0,1fr);gap:10px;padding:18px}.dashboard-art-visual{min-height:112px;order:-1}.dashboard-art-visual svg{max-height:128px}.dashboard-art-copy h2{font-size:18px}}
+
 /* ==========================================================================
    Screen-Free Life
    ========================================================================== */
@@ -1087,7 +1141,7 @@ const STARTER_CHALLENGES = [
 /* ==========================================================================
    State
    ========================================================================== */
-const defaultSettings = () => ({ theme: 'system', onboarded: false, createdAt: nowIso(), lastBackupAt: null, backupSnoozeUntil: null, showTips: true, dismissedTips: [], insightsRange: 12, goals: { activities: 5, minutes: 300 } });
+const defaultSettings = () => ({ theme: 'system', palette: 'white', onboarded: false, createdAt: nowIso(), lastBackupAt: null, backupSnoozeUntil: null, showTips: true, dismissedTips: [], insightsRange: 12, goals: { activities: 5, minutes: 300 } });
 let S = { settings: defaultSettings(), categories: DEFAULT_CATEGORIES.map(c => ({ ...c })), activities: [], plans: [], challenges: [], books: [], hobbies: [], hobbyLogs: [] };
 let persistState = { granted: null };
 async function loadState() {
@@ -1468,6 +1522,46 @@ function applyHues(root, map) {
   });
 }
 
+/* ============================================================================
+   Appearance presets and dashboard illustrations
+   ============================================================================ */
+const PALETTE_IDS = ['white', 'blush', 'lavender', 'sage', 'teal'];
+const PALETTES = {
+  white: { label: 'White', swatches: ['#FFFFFF', '#FAFAFA', '#A5B4AA', '#56615B'] },
+  blush: { label: 'Light pink', swatches: ['#FFF8FA', '#FFF0F4', '#D4A0AE', '#8A5367'] },
+  lavender: { label: 'Light purple', swatches: ['#FBF9FF', '#F2EEFB', '#B5A2D0', '#674F8C'] },
+  sage: { label: 'Light sage', swatches: ['#F7FBF5', '#EDF5EA', '#A6BBA1', '#50694B'] },
+  teal: { label: 'Light teal', swatches: ['#F5FBFA', '#E7F4F2', '#91BDB7', '#356861'] }
+};
+function paletteControls(selected = 'white') {
+  const value = PALETTE_IDS.includes(selected) ? selected : 'white';
+  return `<fieldset><legend class="label">Colour palette</legend><p class="hint" style="margin:4px 0 10px">Choose a calm colour family for the app. Text and status colours remain accessible.</p><div class="palette-cards">${PALETTE_IDS.map(id => { const p = PALETTES[id]; return `<div><input type="radio" name="palette" id="palette-${id}" value="${id}" ${value === id ? 'checked' : ''} data-change="palette"><label for="palette-${id}"><span class="palette-swatch" aria-hidden="true">${p.swatches.map(c => `<span style="background:${c}"></span>`).join('')}</span>${p.label}</label></div>`; }).join('')}</div></fieldset>`;
+}
+function dashboardArt(kind = 'focus') {
+  const copy = {
+    reset: ['Make room for what matters', 'Small changes add up. Notice your patterns, then choose one useful next step.'],
+    focus: ['Protect your next hour', 'Set the timer, clear the desk and give one thing your full attention.'],
+    menu: ['Keep better options close', 'A short list of worthwhile things makes the next choice easier.'],
+    habits: ['Build a rhythm that fits', 'Small, repeatable actions are easier to keep than perfect plans.'],
+    screen: ['Make room for offline time', 'Plan something real to look forward to, then let the screen wait.']
+  }[kind] || ['A calmer way to work', 'Make a little room for what matters today.'];
+  const art = {
+    reset: `<rect class="art-surface" x="36" y="25" width="84" height="122" rx="13"/><rect class="art-soft" x="45" y="38" width="66" height="80" rx="7"/><circle class="art-primary" cx="78" cy="129" r="5"/><path class="art-line" d="M165 126c15-23 31-30 49-28-8 18-20 30-45 34M174 124c9-8 18-14 31-20"/><path class="art-secondary" d="M191 65c11-8 21-7 29-3-3 12-10 21-25 25-7-6-8-13-4-22Z"/><path class="art-line" d="M75 69h27M75 82h19M75 95h28"/>`,
+    focus: `<rect class="art-soft" x="28" y="112" width="244" height="18" rx="9"/><rect class="art-surface" x="62" y="74" width="82" height="42" rx="8"/><circle class="art-primary" cx="103" cy="94" r="16"/><path class="art-line" d="M103 94V83M103 94l8 5M103 74v-7M178 110c6-25 18-34 31-40 2 19-3 35-26 46M181 105c12-10 23-15 35-18"/><path class="art-secondary" d="M198 52c9-5 17-3 23 2-5 9-12 14-23 14-5-5-5-10 0-16Z"/><path class="art-line" d="M57 112h172"/>`,
+    menu: `<rect class="art-soft" x="36" y="35" width="190" height="104" rx="16"/><rect class="art-surface" x="57" y="51" width="148" height="20" rx="6"/><rect class="art-secondary" x="57" y="80" width="66" height="42" rx="8"/><rect class="art-primary" x="133" y="80" width="72" height="42" rx="8"/><path class="art-line" d="M74 94h31M74 105h20M150 94h37M150 105h25"/><circle class="art-primary" cx="246" cy="38" r="13"/><path class="art-line" d="M246 29v18M237 38h18"/>`,
+    habits: `<path class="art-secondary" d="M91 129h83l-10 16H101Z"/><path class="art-line" d="M132 129V67M132 89c-19-15-36-12-46-2 14 17 29 19 46 13M132 76c17-17 34-19 46-10-11 19-27 24-46 20"/><circle class="art-primary" cx="132" cy="46" r="20"/><path class="art-surface art-line" d="m122 46 7 7 14-16"/><path class="art-soft" d="M48 139h168"/>`,
+    screen: `<path class="art-soft" d="m54 118 72-54 72 54-72 24Z"/><path class="art-surface art-line" d="m70 111 56-41 56 41-56 20Z"/><path class="art-primary" d="M127 79c12 8 19 17 21 27-11 3-21 0-29-8 0-8 2-14 8-19Z"/><path class="art-line" d="M126 80v38M90 103l36 15 36-15"/><circle class="art-secondary" cx="224" cy="39" r="16"/><path class="art-line" d="M224 15v-7M224 70v-7M200 39h-7M255 39h-7"/>`
+  }[kind] || '';
+  return `<section class="card dashboard-art" aria-labelledby="dashboard-art-title"><div class="dashboard-art-copy"><p class="eyebrow">Attention Studio</p><h2 id="dashboard-art-title">${esc(copy[0])}</h2><p>${esc(copy[1])}</p></div><div class="dashboard-art-visual"><svg viewBox="0 0 300 170" aria-hidden="true">${art}</svg></div></section>`;
+}
+
+function applyPalette() {
+  const value = PALETTE_IDS.includes(S.settings.palette) ? S.settings.palette : 'white';
+  S.settings.palette = value;
+  document.documentElement.setAttribute('data-palette', value);
+  try { localStorage.setItem('as.' + APP.slug + '.palette', value); } catch (e) { /* storage not available */ }
+}
+
 </script>
 <script>
 'use strict';
@@ -1543,6 +1637,7 @@ VIEWS.dashboard = {
     const t = todayStr(); const ws = weekStart(t); const wk = weekStats(ws); const g = S.settings.goals;
     let html = pageHeader({ eyebrow: esc(fmtLong(t)), title: 'Today', lede: 'Your offline plans and progress. A balance, not a ban: plan the time you want away from screens.', actions: `<a class="btn btn-secondary" href="#/library">${icon('library')}Find an activity</a><button type="button" class="btn btn-primary" data-action="new-plan" data-date="${t}">${icon('plus')}Plan something</button>` });
     html += backupReminder();
+    html += dashboardArt('screen');
     if (!S.plans.length && !S.books.length && !S.hobbies.length && !S.challenges.length) html += `<section class="card" style="margin-bottom:20px">${emptyState({ iconName: 'planner', title: 'Plan your first offline activity', text: 'Browse the activity library and add something to this week, or add a book you’re reading. Everything here comes from what you plan and record.', actions: `<a class="btn btn-primary" href="#/library">${icon('library')}Browse activities</a><button type="button" class="btn btn-secondary" data-action="load-sample">${icon('layers')}Explore with sample data</button>` })}</section>`;
     const today = plansOn(t).filter(p => p.status !== 'skipped');
     const upcoming = S.plans.filter(p => p.date > t && p.date <= addDays(t, 7) && p.status === 'planned').sort((a, b) => (a.date + (a.time || '99')).localeCompare(b.date + (b.time || '99'))).slice(0, 6);
@@ -1768,6 +1863,7 @@ VIEWS.settings = {
       <section class="settings-grid" aria-labelledby="set-cat"><div><h2 id="set-cat">Categories</h2><p class="desc">Used for activities, plans and hobbies.</p></div>
         <div>${S.categories.map(c => `<div class="cat-row"><span class="cat-badge sm" data-hue="${hueOf(c.id)}">${icon(c.icon)}</span><div class="grow"><p style="font-weight:500">${esc(c.name)}</p><p class="caption">${plural(S.activities.filter(a => a.category === c.id).length, 'activity', 'activities')}</p></div><button type="button" class="icon-btn" data-action="edit-category" data-id="${c.id}" aria-label="Edit ${esc(c.name)}">${icon('edit')}</button><button type="button" class="icon-btn" data-action="delete-category" data-id="${c.id}" aria-label="Delete ${esc(c.name)}" ${S.categories.length <= 1 ? 'disabled' : ''}>${icon('trash')}</button></div>`).join('')}<button type="button" class="btn btn-secondary" style="margin-top:12px" data-action="new-category">${icon('plus')}Add category</button></div></section>
       <section class="settings-grid" aria-labelledby="set-ap"><div><h2 id="set-ap">Appearance</h2><p class="desc">“Match system” follows your device setting.</p></div><fieldset><legend class="sr-only">Theme</legend><div class="radio-cards">${theme('light', 'Light', '<span style="background:#F7F5F0"></span><span style="background:#FFFFFF"></span><span style="background:#899687"></span>')}${theme('dark', 'Dark', '<span style="background:#1A1B18"></span><span style="background:#23251F"></span><span style="background:#8F9C8C"></span>')}${theme('system', 'Match system', '<span style="background:#F7F5F0"></span><span style="background:#1A1B18"></span><span style="background:#899687"></span>')}</div></fieldset></section>
+      <section class="settings-grid" aria-labelledby="set-pal"><div><h2 id="set-pal">Colour palette</h2><p class="desc">Choose a calm colour family for the app.</p></div>${paletteControls(st.palette)}</section>
       <section class="settings-grid" aria-labelledby="set-gd"><div><h2 id="set-gd">Guidance</h2><p class="desc">Page tips and the welcome guide.</p></div><div class="stack"><label class="check"><input type="checkbox" ${st.showTips ? 'checked' : ''} data-change="show-tips"><span>Show page tips</span></label><div class="row-wrap"><button type="button" class="btn btn-secondary" data-action="show-onboarding">Show welcome guide</button>${st.dismissedTips.length ? `<button type="button" class="btn btn-ghost" data-action="restore-tips">Restore ${plural(st.dismissedTips.length, 'dismissed tip')}</button>` : ''}</div></div></section>
       <section class="settings-grid" aria-labelledby="set-dt"><div><h2 id="set-dt">Your data</h2><p class="desc">Back up regularly. A backup is a single file you can keep anywhere.</p></div>
         <div class="stack"><dl class="kv"><dt>Stored in</dt><dd>${esc(BACKEND_LABEL[b])}${b === 'memory' ? ' <span class="pill pill-warn">Not saved</span>' : ''}</dd><dt>Persistent storage</dt><dd>${persistState.granted === true ? 'Granted. The browser won’t clear this data to free up space.' : persistState.granted === false ? `Not granted. The browser may clear data if the device runs low on space.${navigator.storage && navigator.storage.persist ? ' <button type="button" class="btn btn-ghost btn-sm" data-action="request-persist">Ask the browser to keep it</button>' : ''}` : 'Not supported by this browser'}</dd>
@@ -1998,7 +2094,7 @@ async function resetAll() {
   applyTheme(); location.hash = '#/dashboard'; render(); toast('All data has been deleted.', { type: 'success' }); openOnboarding();
 }
 const darkMq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
-function applyTheme() { const t = S.settings.theme; const dark = t === 'dark' || (t === 'system' && darkMq && darkMq.matches); document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light'); try { localStorage.setItem('as.' + APP.slug + '.theme', t); } catch (e) { /* storage not available */ } }
+function applyTheme() { const t = S.settings.theme; const dark = t === 'dark' || (t === 'system' && darkMq && darkMq.matches); document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light'); applyPalette(); try { localStorage.setItem('as.' + APP.slug + '.theme', t); } catch (e) { /* storage not available */ } }
 if (darkMq && darkMq.addEventListener) darkMq.addEventListener('change', () => { if (S.settings.theme === 'system') { applyTheme(); drawCharts(); } });
 
 /* ==========================================================================
@@ -2075,6 +2171,7 @@ const CHANGES = {
   'challenge-sync': el => syncChallenge(el.form || el.closest('form')),
   'star-pick': el => { const n = +el.value; $$('.star-pick label', el.form).forEach((l, i) => l.classList.toggle('on', i < n)); },
   'theme': async el => { S.settings.theme = el.value; applyTheme(); await persist('settings'); drawCharts(); },
+  'palette': async el => { S.settings.palette = el.value; applyPalette(); await persist('settings'); drawCharts(); },
   'show-tips': async el => { S.settings.showTips = el.checked; await persist('settings'); toast(el.checked ? 'Page tips turned on.' : 'Page tips turned off.'); },
   'import-mode': el => { const w = $('#import-warn'); if (w) w.hidden = el.value !== 'replace'; }
 };
