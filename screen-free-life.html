@@ -659,20 +659,20 @@ dialog[open] .modal-inner{animation:pop .2s var(--ease)}
 .palette-swatch span{flex:1}
 @media (max-width:720px){.palette-cards{grid-template-columns:repeat(2,minmax(0,1fr));max-width:420px}}
 
-/* Dashboard illustration: a local, flat SVG that recolours with the selected palette. */
-.dashboard-art{display:grid;grid-template-columns:minmax(220px,.42fr) minmax(0,1.58fr);gap:24px;align-items:stretch;min-height:260px;margin-bottom:20px;padding:22px 24px;background:color-mix(in srgb,var(--accent-soft) 70%,var(--surface));border-color:color-mix(in srgb,var(--accent-strong) 22%,var(--border));overflow:hidden}
-.dashboard-art-copy{align-self:center;max-width:42ch;padding:8px 0}
+/* Dashboard cover panel: the visual is the dominant element, with editorial copy layered over it. */
+.dashboard-art{position:relative;display:flex;flex-direction:column;min-height:326px;margin-bottom:20px;padding:14px;background:color-mix(in srgb,var(--accent-soft) 70%,var(--surface));border-color:color-mix(in srgb,var(--accent-strong) 22%,var(--border));overflow:hidden}
+.dashboard-art-copy{order:2;position:relative;z-index:2;width:min(390px,46%);margin:-92px 0 8px 18px;padding:18px 20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);box-shadow:var(--shadow-lg)}
 .dashboard-art-copy h2{font-size:20px;margin-top:3px}
 .dashboard-art-copy p:last-child{color:var(--text-2);margin-top:7px}
-.dashboard-art-visual{min-height:214px;display:flex;align-items:stretch;justify-content:stretch;padding:10px;background:color-mix(in srgb,var(--surface) 54%,var(--accent-soft));border:1px solid color-mix(in srgb,var(--accent-strong) 16%,var(--border));border-radius:var(--r-md)}
-.dashboard-art-visual svg{display:block;width:100%;height:100%;min-height:192px;max-height:238px}
+.dashboard-art-visual{order:1;min-height:286px;display:flex;align-items:stretch;justify-content:stretch;padding:12px;background:color-mix(in srgb,var(--surface) 54%,var(--accent-soft));border:1px solid color-mix(in srgb,var(--accent-strong) 16%,var(--border));border-radius:var(--r-md);overflow:hidden}
+.dashboard-art-visual svg{display:block;width:100%;height:100%;min-height:260px;max-height:290px}
 .dashboard-art .art-primary{fill:var(--accent-strong)}
 .dashboard-art .art-secondary{fill:var(--accent)}
 .dashboard-art .art-soft{fill:var(--accent-soft)}
 .dashboard-art .art-surface{fill:var(--surface)}
 .dashboard-art .art-line{fill:none;stroke:var(--accent-strong);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .dashboard-art .art-muted{fill:var(--text-2)}
-@media (max-width:719px){.dashboard-art{grid-template-columns:minmax(0,1fr);gap:14px;min-height:0;padding:18px}.dashboard-art-visual{min-height:184px;order:-1}.dashboard-art-visual svg{min-height:164px;max-height:210px}.dashboard-art-copy{padding:0}.dashboard-art-copy h2{font-size:18px}}
+@media (max-width:719px){.dashboard-art{min-height:0;padding:10px}.dashboard-art-visual{min-height:210px;padding:8px}.dashboard-art-visual svg{min-height:190px;max-height:240px}.dashboard-art-copy{width:auto;margin:-8px 6px 6px;padding:16px}.dashboard-art-copy h2{font-size:18px}}
 
 /* Richer flat scenes inspired by the supplied collection artwork. */
 .dashboard-art .art-sky{fill:color-mix(in srgb,var(--accent-soft) 72%,#DDE7F1)}
