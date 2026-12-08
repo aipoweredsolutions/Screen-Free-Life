@@ -541,25 +541,83 @@ dialog[open] .modal-inner{animation:pop .2s var(--ease)}
 
 @media (max-width:560px){.banner{flex-wrap:wrap}.banner p{flex:1 1 calc(100% - 40px)}.banner>.btn,.banner>.row-wrap{margin-left:32px}}
 
-/* Light card surfaces: colour stays in low-contrast backgrounds and borders;
-   all text continues to use the shared accessible text tokens. */
+/* ==========================================================================
+   Soft editorial colour system
+   Eight muted hues map to content. Colour lives in surfaces, borders, stripes,
+   icons, bars and chart series. Body text keeps the neutral text tokens.
+   ========================================================================== */
 :root{
-  --tint-sage:#F1F5EF; --tint-oat:#F8F3EB; --tint-mist:#EEF3F3; --tint-blush:#F8F0ED;
-  --tint-sage-border:#D6E0D4; --tint-oat-border:#E7DCCD; --tint-mist-border:#D4E1E1; --tint-blush-border:#E9D8D1;
+  --hue-sage-bg:#E5EDE3;--hue-sage-bd:#C9D8C5;--hue-sage-ink:#3D5437;--hue-sage-solid:#658A5B;
+  --hue-terracotta-bg:#F5E4DD;--hue-terracotta-bd:#EAC7B8;--hue-terracotta-ink:#793F27;--hue-terracotta-solid:#C16339;
+  --hue-indigo-bg:#E2E5F4;--hue-indigo-bd:#C3C9E8;--hue-indigo-ink:#3B4898;--hue-indigo-solid:#6878C5;
+  --hue-teal-bg:#DBEDEC;--hue-teal-bd:#B3DAD6;--hue-teal-ink:#26534D;--hue-teal-solid:#3E8B82;
+  --hue-rose-bg:#F5E5E9;--hue-rose-bd:#EBC8D2;--hue-rose-ink:#843048;--hue-rose-solid:#C3607B;
+  --hue-amber-bg:#F7EDD9;--hue-amber-bd:#EFD9AF;--hue-amber-ink:#654C12;--hue-amber-solid:#A47920;
+  --hue-lavender-bg:#EBE6F5;--hue-lavender-bd:#D5CAEA;--hue-lavender-ink:#5B3E98;--hue-lavender-solid:#896DC3;
+  --hue-sky-bg:#E1EDF6;--hue-sky-bd:#C0D8EC;--hue-sky-ink:#255377;--hue-sky-solid:#3A85C6;
 }
 [data-theme="dark"]{
-  --tint-sage:#283027; --tint-oat:#302B24; --tint-mist:#252F2F; --tint-blush:#332925;
-  --tint-sage-border:#465344; --tint-oat-border:#514737; --tint-mist-border:#405150; --tint-blush-border:#553F37;
+  --hue-sage-bg:#353E30;--hue-sage-bd:#485741;--hue-sage-ink:#C3D3BC;--hue-sage-solid:#7FA374;
+  --hue-terracotta-bg:#45362A;--hue-terracotta-bd:#674735;--hue-terracotta-ink:#E8C2B7;--hue-terracotta-solid:#CC7A57;
+  --hue-indigo-bg:#323741;--hue-indigo-bd:#414963;--hue-indigo-ink:#C0C8E9;--hue-indigo-solid:#7D8DCE;
+  --hue-teal-bg:#2B3F38;--hue-teal-bd:#335952;--hue-teal-ink:#A7D7D3;--hue-teal-solid:#4AA79E;
+  --hue-rose-bg:#453636;--hue-rose-bd:#68484D;--hue-rose-ink:#EAC2CA;--hue-rose-solid:#CF7C93;
+  --hue-amber-bg:#473E26;--hue-amber-bd:#6C582D;--hue-amber-ink:#EFD0A4;--hue-amber-solid:#D9A441;
+  --hue-lavender-bg:#3B3842;--hue-lavender-bd:#534A64;--hue-lavender-ink:#D6C8EA;--hue-lavender-solid:#9B82CC;
+  --hue-sky-bg:#313E43;--hue-sky-bd:#3F5767;--hue-sky-ink:#BAD5E9;--hue-sky-solid:#6AA3D2;
 }
-.card[data-tone="sage"],.tone-sage{background:var(--tint-sage);border-color:var(--tint-sage-border)}
-.card[data-tone="oat"],.tone-oat{background:var(--tint-oat);border-color:var(--tint-oat-border)}
-.card[data-tone="mist"],.tone-mist{background:var(--tint-mist);border-color:var(--tint-mist-border)}
-.card[data-tone="blush"],.tone-blush{background:var(--tint-blush);border-color:var(--tint-blush-border)}
-.metric:nth-child(4n+1){background:var(--tint-sage);border-color:var(--tint-sage-border)}
-.metric:nth-child(4n+2){background:var(--tint-oat);border-color:var(--tint-oat-border)}
-.metric:nth-child(4n+3){background:var(--tint-mist);border-color:var(--tint-mist-border)}
-.metric:nth-child(4n){background:var(--tint-blush);border-color:var(--tint-blush-border)}
-.metric:hover{filter:brightness(.985)}
+[data-hue="sage"]{--h-bg:var(--hue-sage-bg);--h-bd:var(--hue-sage-bd);--h-ink:var(--hue-sage-ink);--h-solid:var(--hue-sage-solid)}
+[data-hue="terracotta"]{--h-bg:var(--hue-terracotta-bg);--h-bd:var(--hue-terracotta-bd);--h-ink:var(--hue-terracotta-ink);--h-solid:var(--hue-terracotta-solid)}
+[data-hue="indigo"]{--h-bg:var(--hue-indigo-bg);--h-bd:var(--hue-indigo-bd);--h-ink:var(--hue-indigo-ink);--h-solid:var(--hue-indigo-solid)}
+[data-hue="teal"]{--h-bg:var(--hue-teal-bg);--h-bd:var(--hue-teal-bd);--h-ink:var(--hue-teal-ink);--h-solid:var(--hue-teal-solid)}
+[data-hue="rose"]{--h-bg:var(--hue-rose-bg);--h-bd:var(--hue-rose-bd);--h-ink:var(--hue-rose-ink);--h-solid:var(--hue-rose-solid)}
+[data-hue="amber"]{--h-bg:var(--hue-amber-bg);--h-bd:var(--hue-amber-bd);--h-ink:var(--hue-amber-ink);--h-solid:var(--hue-amber-solid)}
+[data-hue="lavender"]{--h-bg:var(--hue-lavender-bg);--h-bd:var(--hue-lavender-bd);--h-ink:var(--hue-lavender-ink);--h-solid:var(--hue-lavender-solid)}
+[data-hue="sky"]{--h-bg:var(--hue-sky-bg);--h-bd:var(--hue-sky-bd);--h-ink:var(--hue-sky-ink);--h-solid:var(--hue-sky-solid)}
+.nav>li:nth-child(8n+1),.tabbar>a:nth-child(8n+1){--h-bg:var(--hue-sage-bg);--h-bd:var(--hue-sage-bd);--h-ink:var(--hue-sage-ink);--h-solid:var(--hue-sage-solid)}
+.nav>li:nth-child(8n+2),.tabbar>a:nth-child(8n+2){--h-bg:var(--hue-indigo-bg);--h-bd:var(--hue-indigo-bd);--h-ink:var(--hue-indigo-ink);--h-solid:var(--hue-indigo-solid)}
+.nav>li:nth-child(8n+3),.tabbar>a:nth-child(8n+3){--h-bg:var(--hue-amber-bg);--h-bd:var(--hue-amber-bd);--h-ink:var(--hue-amber-ink);--h-solid:var(--hue-amber-solid)}
+.nav>li:nth-child(8n+4),.tabbar>a:nth-child(8n+4){--h-bg:var(--hue-teal-bg);--h-bd:var(--hue-teal-bd);--h-ink:var(--hue-teal-ink);--h-solid:var(--hue-teal-solid)}
+.nav>li:nth-child(8n+5),.tabbar>a:nth-child(8n+5){--h-bg:var(--hue-rose-bg);--h-bd:var(--hue-rose-bd);--h-ink:var(--hue-rose-ink);--h-solid:var(--hue-rose-solid)}
+.nav>li:nth-child(8n+6),.tabbar>a:nth-child(8n+6){--h-bg:var(--hue-lavender-bg);--h-bd:var(--hue-lavender-bd);--h-ink:var(--hue-lavender-ink);--h-solid:var(--hue-lavender-solid)}
+.nav>li:nth-child(8n+7),.tabbar>a:nth-child(8n+7){--h-bg:var(--hue-terracotta-bg);--h-bd:var(--hue-terracotta-bd);--h-ink:var(--hue-terracotta-ink);--h-solid:var(--hue-terracotta-solid)}
+.nav>li:nth-child(8n+8),.tabbar>a:nth-child(8n+8){--h-bg:var(--hue-sky-bg);--h-bd:var(--hue-sky-bd);--h-ink:var(--hue-sky-ink);--h-solid:var(--hue-sky-solid)}
+
+/* Tiles take their hue surface, border and a 3px top stripe. */
+.card[data-hue],.metric[data-hue],.stat[data-hue],.idea[data-hue],.menu-section[data-hue],.act-card[data-hue],.habit-card[data-hue],.proj-card[data-hue],.result-hero[data-hue],.hobby[data-hue],.book[data-hue],.entry[data-hue],.suggestion[data-hue],.today-stats>[data-hue],.proj-stats>[data-hue],.habit-stats>[data-hue],.overview>[data-hue]{
+  background:var(--h-bg);border-color:var(--h-bd);box-shadow:inset 0 3px 0 var(--h-solid),var(--shadow)}
+.card-flat[data-hue],.stat[data-hue],.today-stats>[data-hue],.proj-stats>[data-hue],.habit-stats>[data-hue],.overview>[data-hue]{box-shadow:inset 0 3px 0 var(--h-solid)}
+.menu-section[data-hue] .menu-section-head,.act-card[data-hue] .band{background:color-mix(in srgb,var(--h-bd) 45%,var(--h-bg))}
+.metric[data-hue]:hover{filter:brightness(.98)}
+/* Light theme: tints are darker than white, so small secondary text and status colours step down slightly. */
+[data-theme="light"] [data-hue]{--text-2:#5A5C54;--warning:#76551A;--accent-strong:#4F5A4D}
+[data-theme="dark"] [data-hue]{--error:#EBA095}
+/* Icon badges */
+:is(.cat-badge,.activity-icon,.empty-icon,.ms-mark)[data-hue],[data-hue] :is(.cat-badge,.activity-icon,.empty-icon):not(.alt){background:var(--h-bd);color:var(--h-ink)}
+[data-hue] .ms-mark,.ms-mark[data-hue]{border-color:var(--h-solid);color:var(--h-ink)}
+[data-hue] .metric-top .ic,[data-hue] .card-head h2 .ic,[data-hue] .card-head h3 .ic{color:var(--h-ink)}
+/* Progress, rings, legends, sparklines */
+[data-hue] .bar{background:color-mix(in srgb,var(--h-bd) 55%,var(--surface));border-color:var(--h-bd)}
+[data-hue] .bar:not(.done):not(.taupe)>span{background:var(--h-solid)}
+[data-hue] .ring .ring-bg,[data-hue] .big-ring .bg{stroke:var(--h-bd)}
+[data-hue] .ring .ring-fg,[data-hue] .big-ring .fg{stroke:var(--h-solid)}
+[data-hue] .legend .sw:not(.taupe):not(.line){background:var(--h-solid)}
+/* Pills and tags (status pills keep their meaning) */
+[data-hue] :is(.pill,.tag):not(.pill-success):not(.pill-warn):not(.pill-error):not(.pill-accent){background:var(--h-bd);color:var(--h-ink);border-color:transparent}
+/* Category chips */
+.chip[data-hue]{background:var(--h-bg);border-color:var(--h-bd)}
+.chip[data-hue] .ic{color:var(--h-ink)}
+.chip[data-hue]:hover{border-color:var(--h-solid)}
+.chip[data-hue][aria-pressed="true"]{background:var(--h-ink);border-color:var(--h-ink);color:var(--on-accent)}
+.chip[data-hue][aria-pressed="true"] .ic{color:inherit}
+/* Navigation */
+.nav>li>a .ic{color:var(--h-solid)}
+.nav>li>a:hover{background:var(--h-bg)}
+.nav>li>a[aria-current="page"]{background:var(--h-bg);border-color:var(--h-bd);box-shadow:inset 3px 0 0 var(--h-solid)}
+.nav>li>a[aria-current="page"] .ic{color:var(--h-ink)}
+.tabbar>a .ic{color:var(--h-solid)}
+.tabbar>a[aria-current="page"]{color:var(--h-ink)}
+.tabbar>a[aria-current="page"] .ic{color:var(--h-ink)}
 
 /* ==========================================================================
    Screen-Free Life
@@ -699,23 +757,12 @@ dialog[open] .modal-inner{animation:pop .2s var(--ease)}
 .icon-pick input:checked+label{border-color:var(--accent-strong);background:var(--accent-soft);color:var(--accent-strong);box-shadow:0 0 0 1px var(--accent-strong)}
 .icon-pick input:focus-visible+label{outline:2px solid var(--focus);outline-offset:2px}
 
-/* Catalogue and planning surfaces: gentle colour groups make free time easier to browse. */
-.lib-grid .act-card:nth-child(4n+1){background:var(--tint-sage);border-color:var(--tint-sage-border)}
-.lib-grid .act-card:nth-child(4n+2){background:var(--tint-oat);border-color:var(--tint-oat-border)}
-.lib-grid .act-card:nth-child(4n+3){background:var(--tint-mist);border-color:var(--tint-mist-border)}
-.lib-grid .act-card:nth-child(4n){background:var(--tint-blush);border-color:var(--tint-blush-border)}
-.lib-grid .act-card:nth-child(4n+1) .band{background:color-mix(in srgb,var(--tint-sage) 82%,var(--surface))}
-.lib-grid .act-card:nth-child(4n+2) .band{background:color-mix(in srgb,var(--tint-oat) 82%,var(--surface))}
-.lib-grid .act-card:nth-child(4n+3) .band{background:color-mix(in srgb,var(--tint-mist) 82%,var(--surface))}
-.lib-grid .act-card:nth-child(4n) .band{background:color-mix(in srgb,var(--tint-blush) 82%,var(--surface))}
-.day-col:nth-child(7n+1) .dh{background:color-mix(in srgb,var(--tint-sage) 65%,var(--surface))}
-.day-col:nth-child(7n+2) .dh{background:color-mix(in srgb,var(--tint-oat) 65%,var(--surface))}
-.day-col:nth-child(7n+3) .dh{background:color-mix(in srgb,var(--tint-mist) 65%,var(--surface))}
-.day-col:nth-child(7n+4) .dh{background:color-mix(in srgb,var(--tint-blush) 65%,var(--surface))}
-.book:nth-child(4n+1){background:var(--tint-sage);border-color:var(--tint-sage-border)}
-.book:nth-child(4n+2){background:var(--tint-oat);border-color:var(--tint-oat-border)}
-.book:nth-child(4n+3){background:var(--tint-mist);border-color:var(--tint-mist-border)}
-.book:nth-child(4n){background:var(--tint-blush);border-color:var(--tint-blush-border)}
+/* Hue accents for the library and planner */
+.act-card[data-hue]{box-shadow:var(--shadow)}
+.act-card[data-hue] .band{box-shadow:inset 0 3px 0 var(--h-solid)}
+.pi[data-hue]{background:var(--h-bg);border-color:var(--h-bd);border-left-color:var(--h-solid)}
+.pi.done[data-hue]{background:var(--surface);border-left-color:var(--success)}
+.pi.skipped[data-hue]{border-left-color:var(--border-strong)}
 </style>
 </head>
 <body>
@@ -1069,6 +1116,8 @@ try { syncChannel = new BroadcastChannel('attention-studio-' + APP.slug); } catc
 const findCategory = id => S.categories.find(c => c.id === id) || null;
 const catName = id => (findCategory(id) || { name: 'Other' }).name;
 const catIcon = id => (findCategory(id) || { icon: 'sparkles' }).icon;
+const CAT_HUE = { outdoor: 'sage', creative: 'terracotta', reading: 'indigo', personal: 'amber', social: 'rose', home: 'sky', physical: 'teal', relax: 'lavender', learning: 'indigo' };
+const hueOf = id => hueOfKey(id || 'other', CAT_HUE);
 const findActivity = id => S.activities.find(a => a.id === id) || null;
 const findPlan = id => S.plans.find(p => p.id === id) || null;
 const findChallenge = id => S.challenges.find(c => c.id === id) || null;
@@ -1275,17 +1324,18 @@ function drawCharts(root = document) {
   $$('.chart[data-chart]', root).forEach(el => {
     const spec = CHARTS.get(el.dataset.chart); if (!spec) return;
     const w = Math.max(240, Math.floor(el.clientWidth));
-    el.innerHTML = buildChartSvg(spec, w) + '<div class="chart-tip" aria-hidden="true"></div>';
-    bindChartTip(el, spec);
+    const hue = getComputedStyle(el).getPropertyValue('--h-solid').trim();
+    el.innerHTML = buildChartSvg(spec, w, hue) + '<div class="chart-tip" aria-hidden="true"></div>';
+    bindChartTip(el, spec, hue);
   });
 }
-function buildChartSvg(spec, W) {
+function buildChartSvg(spec, W, hue = '') {
   const H = spec.height || 220;
   const kind = spec.kind || 'num';
   const P = { l: 44, r: 10, t: 10, b: 26 };
   const iw = W - P.l - P.r, ih = H - P.t - P.b;
   const n = spec.labels.length;
-  const colors = { accent: cssVar('--accent'), accent2: cssVar('--accent-2'), text: cssVar('--text-2'), strong: cssVar('--accent-strong') };
+  const colors = { accent: hue || cssVar('--accent'), accent2: cssVar('--accent-2'), text: cssVar('--text-2'), strong: cssVar('--accent-strong') };
   let max = 0;
   for (let i = 0; i < n; i++) {
     if (spec.stacked) { const s = spec.series.reduce((a, se) => a + (se.values[i] || 0), 0); max = Math.max(max, s); }
@@ -1352,9 +1402,9 @@ function roundedTopRect(x, y, w, h, r) {
   if (r <= 0) return `M${x} ${y}h${w}v${h}h${-w}Z`;
   return `M${x} ${y + h}V${y + r}Q${x} ${y} ${x + r} ${y}H${x + w - r}Q${x + w} ${y} ${x + w} ${y + r}V${y + h}Z`;
 }
-function bindChartTip(el, spec) {
+function bindChartTip(el, spec, hue = '') {
   const tip = el.querySelector('.chart-tip');
-  const colors = { accent: cssVar('--accent'), accent2: cssVar('--accent-2'), text: cssVar('--text-2') };
+  const colors = { accent: hue || cssVar('--accent'), accent2: cssVar('--accent-2'), text: cssVar('--text-2') };
   el.querySelectorAll('.hit').forEach(r => {
     const show = () => {
       el.querySelectorAll('.hit.active').forEach(a => a.classList.remove('active'));
@@ -1381,7 +1431,7 @@ function sparkline(values, kind = 'dur') {
   let d = '', pen = false;
   values.forEach((v, i) => { if (v == null) { pen = false; return; } d += `${pen ? 'L' : 'M'}${X(i)} ${Y(v)} `; pen = true; });
   const last = pts[pts.length - 1];
-  return `<svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="var(--accent)" stroke-width="1.75" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(last[0])}" cy="${Y(last[1])}" r="1.8" fill="var(--accent-strong)"/></svg>`;
+  return `<svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="var(--h-solid,var(--accent))" stroke-width="1.75" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(last[0])}" cy="${Y(last[1])}" r="1.8" fill="var(--h-ink,var(--accent-strong))"/></svg>`;
 }
 function ring(pct, label, sub) {
   const r = 42, c = 2 * Math.PI * r;
@@ -1389,6 +1439,27 @@ function ring(pct, label, sub) {
 }
 let resizeTimer = null;
 window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => drawCharts(), 150); });
+
+
+/* ==========================================================================
+   Hue system: maps content to one of eight muted hues (see CSS data-hue).
+   ========================================================================== */
+const HUES = ['sage', 'indigo', 'amber', 'teal', 'rose', 'lavender', 'terracotta', 'sky'];
+function hueOfKey(key, map) {
+  if (map) { if (map[key]) return map[key]; for (const k in map) if (k.endsWith('-') && String(key).startsWith(k)) return map[k]; }
+  let h = 0; const s = String(key || '');
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  return HUES[h % HUES.length];
+}
+const HUE_GROUPS = ['.stats>.stat', '.metrics>.metric', '.today-stats>*', '.proj-stats>div', '.habit-stats>div', '.overview>div', '.suggestions>.suggestion'];
+function applyHues(root, map) {
+  root.querySelectorAll('.card[aria-labelledby]:not(form):not([data-hue])').forEach(el => {
+    el.dataset.hue = hueOfKey(el.getAttribute('aria-labelledby'), map);
+  });
+  HUE_GROUPS.forEach(sel => {
+    root.querySelectorAll(sel).forEach((el, i) => { if (!el.dataset.hue) el.dataset.hue = HUES[i % HUES.length]; });
+  });
+}
 
 </script>
 <script>
@@ -1424,6 +1495,7 @@ function renderChrome() {
 function currentRoute() { const h = location.hash.replace(/^#\/?/, ''); const [view, ...params] = h.split('/').map(decodeURIComponent); return { view: VIEWS[view] ? view : 'dashboard', params }; }
 function focusKey(el) { if (!el || el === document.body) return null; if (el.id) return '#' + el.id; if (el.dataset && el.dataset.action) return [el.dataset.action, el.dataset.id || '', el.dataset.k || '', el.dataset.v || '', el.dataset.date || ''].join('|'); return null; }
 function findByKey(key, root) { if (!key) return null; if (key.startsWith('#')) return document.getElementById(key.slice(1)); return $$('[data-action]', root).find(e => focusKey(e) === key) || null; }
+const HUE_CARDS = { 'td-h': 'sage', 'up-h': 'sky', 'sd-h': 'teal', 'sc-h': 'amber', 'ch-h': 'indigo', 'gl-h': 'terracotta', 'rc-h': 'rose', 'rd-h': 'lavender', 'i1': 'sage', 'i2': 'indigo', 'i3': 'teal', 'i4': 'amber', 'i5': 'rose', 'i6': 'terracotta', 'i7': 'lavender', 'c-': 'indigo', 'hb-': 'terracotta', 'b-': 'sky' };
 function render({ focusTitle = false } = {}) {
   const r = currentRoute(); const main = $('#main');
   const ae = document.activeElement; const key = ae && main.contains(ae) ? focusKey(ae) : null;
@@ -1431,6 +1503,7 @@ function render({ focusTitle = false } = {}) {
   let html;
   try { html = VIEWS[r.view].render(r.params); } catch (e) { console.error(e); html = emptyState({ iconName: 'alert', title: 'Something went wrong showing this page', text: esc(e.message) + '. Your data has not been changed. Try another page or reload.' }); }
   main.innerHTML = html;
+  applyHues(main, HUE_CARDS);
   $$('[data-nav]').forEach(a => { if (a.dataset.nav === r.view || (a.dataset.nav === 'more' && !TABBAR[r.view])) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   const navItem = NAV.find(n => n.id === r.view); document.title = `${navItem ? navItem.label : 'Dashboard'} · Screen-Free Life`;
   renderChrome(); drawCharts(main);
@@ -1493,7 +1566,7 @@ VIEWS.dashboard = {
    ========================================================================== */
 function activityCard(a) {
   const name = esc(a.name);
-  return `<article class="card act-card" aria-labelledby="a-${a.id}"><div class="band"><span class="cat-badge sm">${icon(catIcon(a.category))}</span><span class="cn">${esc(catName(a.category))}</span><span class="dur">${esc(fmtMin(a.durationMin))}</span></div>
+  return `<article class="card act-card" data-hue="${hueOf(a.category)}" aria-labelledby="a-${a.id}"><div class="band"><span class="cat-badge sm">${icon(catIcon(a.category))}</span><span class="cn">${esc(catName(a.category))}</span><span class="dur">${esc(fmtMin(a.durationMin))}</span></div>
     <div class="body"><h3 id="a-${a.id}">${name} ${sampleBadge(a)}</h3>${a.description ? `<p class="d">${esc(a.description)}</p>` : ''}
       <div class="tags"><span class="tag">${icon(a.setting === 'outdoor' ? 'tree' : 'home')}${esc(SETTING[a.setting])}</span><span class="tag">${icon(a.company === 'solo' ? 'focus' : 'users')}${esc(COMPANY[a.company])}</span></div>
       ${a.materials ? `<p class="mat">${icon('layers')}<span><span class="sr-only">Materials: </span>${esc(a.materials)}</span></p>` : ''}</div>
@@ -1506,7 +1579,7 @@ VIEWS.library = {
     const q = UI.libSearch.trim().toLowerCase();
     const base = S.activities.filter(a => (UI.libSetting === 'all' || a.setting === UI.libSetting || a.setting === 'either') && (UI.libCompany === 'all' || a.company === UI.libCompany || a.company === 'either') && (!UI.libMaxMin || a.durationMin <= UI.libMaxMin) && (!q || [a.name, a.description, a.materials, catName(a.category)].some(x => (x || '').toLowerCase().includes(q))));
     const list = base.filter(a => UI.libCat === 'all' || a.category === UI.libCat).sort((a, b) => a.name.localeCompare(b.name));
-    html += `<div class="chip-row" role="group" aria-label="Category" style="margin-bottom:14px"><button type="button" class="chip" data-action="lib-cat" data-v="all" aria-pressed="${UI.libCat === 'all'}">All <span class="n">${base.length}</span></button>${S.categories.map(c => `<button type="button" class="chip" data-action="lib-cat" data-v="${c.id}" aria-pressed="${UI.libCat === c.id}">${icon(c.icon)}${esc(c.name)} <span class="n">${base.filter(a => a.category === c.id).length}</span></button>`).join('')}</div>`;
+    html += `<div class="chip-row" role="group" aria-label="Category" style="margin-bottom:14px"><button type="button" class="chip" data-action="lib-cat" data-v="all" aria-pressed="${UI.libCat === 'all'}">All <span class="n">${base.length}</span></button>${S.categories.map(c => `<button type="button" class="chip" data-hue="${hueOf(c.id)}" data-action="lib-cat" data-v="${c.id}" aria-pressed="${UI.libCat === c.id}">${icon(c.icon)}${esc(c.name)} <span class="n">${base.filter(a => a.category === c.id).length}</span></button>`).join('')}</div>`;
     const sel = (id, label, change, value, opts) => `<label class="sr-only" for="${id}">${label}</label><select class="select" id="${id}" style="width:auto" data-change="${change}">${opts.map(([v, l]) => `<option value="${v}" ${String(value) === String(v) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
     html += `<div class="filters" role="search"><div class="search"><label class="sr-only" for="lib-search">Search activities</label>${icon('search')}<input class="input" id="lib-search" type="search" placeholder="Search names, descriptions, materials" value="${esc(UI.libSearch)}" data-input="lib-search"></div>
       ${sel('lf-set', 'Indoors or outdoors', 'lib-setting', UI.libSetting, [['all', 'Indoors or out'], ['indoor', 'Indoors'], ['outdoor', 'Outdoors']])}${sel('lf-comp', 'Solo or group', 'lib-company', UI.libCompany, [['all', 'Solo or group'], ['solo', 'Solo'], ['group', 'Group']])}${sel('lf-dur', 'Length', 'lib-dur', UI.libMaxMin, [[0, 'Any length'], [30, 'Up to 30 min'], [60, 'Up to 1 hour'], [120, 'Up to 2 hours']])}</div>`;
@@ -1514,7 +1587,7 @@ VIEWS.library = {
     html += `<p class="count-line" aria-live="polite">${plural(list.length, 'activity', 'activities')}${missing ? ` · <button type="button" class="btn btn-ghost btn-sm" style="min-height:26px;padding:0 6px" data-action="add-starters">Restore ${plural(missing, 'starter activity', 'starter activities')}</button>` : ''}</p>`;
     const grouped = UI.libCat === 'all' ? S.categories.map(c => ({ c, items: list.filter(a => a.category === c.id) })).filter(g => g.items.length) : null;
     if (grouped) { const orphans = list.filter(a => !findCategory(a.category)); if (orphans.length) grouped.push({ c: { id: 'none', name: 'Other', icon: 'sparkles' }, items: orphans }); }
-    html += list.length ? (grouped ? grouped.map(g => `<section class="section" style="margin-top:22px" aria-labelledby="lg-${g.c.id}"><div class="section-head"><div class="row"><span class="cat-badge sm">${icon(g.c.icon)}</span><h2 id="lg-${g.c.id}">${esc(g.c.name)}</h2></div><p>${plural(g.items.length, 'activity', 'activities')}</p></div><div class="lib-grid">${g.items.map(activityCard).join('')}</div></section>`).join('') : `<div class="lib-grid">${list.map(activityCard).join('')}</div>`) : `<section class="card">${emptyState({ iconName: 'search', title: 'No activities match', text: 'Try a different search or filter, or add your own.', compact: true, actions: `<button type="button" class="btn btn-secondary btn-sm" data-action="new-activity">${icon('plus')}New activity</button>` })}</section>`;
+    html += list.length ? (grouped ? grouped.map(g => `<section class="section" style="margin-top:22px" aria-labelledby="lg-${g.c.id}"><div class="section-head"><div class="row"><span class="cat-badge sm" data-hue="${hueOf(g.c.id)}">${icon(g.c.icon)}</span><h2 id="lg-${g.c.id}">${esc(g.c.name)}</h2></div><p>${plural(g.items.length, 'activity', 'activities')}</p></div><div class="lib-grid">${g.items.map(activityCard).join('')}</div></section>`).join('') : `<div class="lib-grid">${list.map(activityCard).join('')}</div>`) : `<section class="card">${emptyState({ iconName: 'search', title: 'No activities match', text: 'Try a different search or filter, or add your own.', compact: true, actions: `<button type="button" class="btn btn-secondary btn-sm" data-action="new-activity">${icon('plus')}New activity</button>` })}</section>`;
     return html;
   }
 };
@@ -1535,7 +1608,7 @@ VIEWS.planner = {
     html += `<div class="week" role="list" aria-label="Days of the week">${days.map(d => { const items = plansOn(d); const mins = items.reduce((n, p) => n + (p.durationMin || 0), 0); const done = items.filter(p => p.status === 'done').length;
       return `<section class="day-col ${d === t ? 'is-today' : ''} ${d < t ? 'past' : ''}" role="listitem" data-drop="${d}" aria-labelledby="dh-${d}" ${d === t ? 'aria-current="date"' : ''}>
         <button type="button" class="dh" id="dh-${d}" data-action="select-day" data-date="${d}" aria-pressed="${d === UI.day}" aria-label="${esc(fmtLong(d))}, ${plural(items.length, 'plan')}${items.length ? `, ${done} done` : ''}"><span class="w">${DOW[dowOf(d)]}</span><span class="n">${parseYmd(d).getDate()}</span><span class="m">${items.length ? `${done}/${items.length} · ${esc(fmtHrs(mins))}` : ''}</span></button>
-        <div class="day-items">${items.map(p => `<div class="pi ${p.status}" draggable="true" data-drag="${p.id}"><button type="button" class="tick" data-action="plan-toggle" data-id="${p.id}" aria-pressed="${p.status === 'done'}" aria-label="${p.status === 'done' ? 'Mark not done' : 'Mark done'}: ${esc(p.title)}">${icon('check')}</button><div><p class="t">${esc(p.title)}</p><p class="s">${p.time ? esc(fmtTime(p.time)) + ' · ' : ''}${esc(fmtMin(p.durationMin))}${p.status === 'skipped' ? ' · skipped' : ''}${p.notes ? ' · note' : ''}${p.sample ? ' · sample' : ''}</p></div><button type="button" class="open" data-action="edit-plan" data-id="${p.id}" aria-label="Open ${esc(p.title)}: edit, reschedule or remove"></button></div>`).join('')}</div>
+        <div class="day-items">${items.map(p => `<div class="pi ${p.status}" data-hue="${hueOf(planCat(p))}" draggable="true" data-drag="${p.id}"><button type="button" class="tick" data-action="plan-toggle" data-id="${p.id}" aria-pressed="${p.status === 'done'}" aria-label="${p.status === 'done' ? 'Mark not done' : 'Mark done'}: ${esc(p.title)}">${icon('check')}</button><div><p class="t">${esc(p.title)}</p><p class="s">${p.time ? esc(fmtTime(p.time)) + ' · ' : ''}${esc(fmtMin(p.durationMin))}${p.status === 'skipped' ? ' · skipped' : ''}${p.notes ? ' · note' : ''}${p.sample ? ' · sample' : ''}</p></div><button type="button" class="open" data-action="edit-plan" data-id="${p.id}" aria-label="Open ${esc(p.title)}: edit, reschedule or remove"></button></div>`).join('')}</div>
         <button type="button" class="add-slot" data-action="new-plan" data-date="${d}" aria-label="Add a plan on ${esc(fmtLong(d))}">${icon('plus')}Add</button></section>`; }).join('')}</div>`;
     const dayItems = plansOn(UI.day);
     html += `<section class="card section" style="margin-top:20px" aria-labelledby="sd-h"><div class="card-head"><div><h2 id="sd-h">${esc(fmtLong(UI.day))}</h2><p>${dayItems.length ? plural(dayItems.length, 'plan') : 'Nothing planned'}</p></div><button type="button" class="btn btn-secondary btn-sm" data-action="new-plan" data-date="${UI.day}">${icon('plus')}Add</button></div>${dayItems.length ? dayItems.map(p => planRow(p)).join('') : emptyState({ iconName: 'planner', title: 'Nothing planned for this day', text: 'Add something from your library or type your own.', compact: true })}</section>`;
@@ -1574,13 +1647,14 @@ VIEWS.challenges = {
 /* ==========================================================================
    Reading list
    ========================================================================== */
-const COVER_TONES = ['#5F6B5D', '#7D6F5E', '#4E5A63', '#6B5B63', '#56665A', '#7A6A4F', '#5C5F6E', '#68705A'];
-function coverColor(b) { let h = 0; for (const ch of (b.title || '') + (b.author || '')) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return COVER_TONES[h % COVER_TONES.length]; }
+const COVER_TONES = { sage: '#4C6B43', terracotta: '#A24F2B', indigo: '#4C5BAD', teal: '#2F6F67', rose: '#A8465F', amber: '#86641A', lavender: '#7152AE', sky: '#2F6FA6' };
+const bookHue = b => hueOfKey((b.title || '') + (b.author || ''));
+function coverColor(b) { return COVER_TONES[bookHue(b)]; }
 function stars(n) { return n ? `<span class="stars" role="img" aria-label="Rated ${n} out of 5">${[1, 2, 3, 4, 5].map(i => `<span class="${i <= n ? 'on' : 'off'}">${icon('star')}</span>`).join('')}</span>` : ''; }
 function bookCard(b) {
   const name = esc(b.title); const pct = Math.round(bookPct(b) * 100);
   const dates = [b.startDate ? `Started ${fmtShort(b.startDate)}` : '', b.finishDate ? `Finished ${fmtShort(b.finishDate)}` : ''].filter(Boolean).join(' · ');
-  return `<article class="card book" aria-labelledby="b-${b.id}"><div class="cover" style="background:${coverColor(b)}" aria-hidden="true"><span class="ct">${esc(b.title)}</span><span class="ca">${esc(b.author || '')}</span></div>
+  return `<article class="card book" data-hue="${bookHue(b)}" aria-labelledby="b-${b.id}"><div class="cover" style="background:${coverColor(b)}" aria-hidden="true"><span class="ct">${esc(b.title)}</span><span class="ca">${esc(b.author || '')}</span></div>
     <div style="min-width:0"><h3 id="b-${b.id}">${name} ${sampleBadge(b)}</h3><p class="au">${esc(b.author || 'Unknown author')}</p>
       <div class="meta"><span class="pill ${b.status === 'reading' ? 'pill-accent' : b.status === 'finished' ? 'pill-success' : ''}">${esc(BOOK_STATUS[b.status])}</span>${stars(b.rating)}</div>
       ${b.status === 'reading' || b.status === 'paused' ? `<div class="bar-row" style="margin-top:12px"><span class="caption">${b.totalPages ? `Page ${bookPages(b)} of ${b.totalPages}` : `${bookPages(b)} pages read`}</span><span class="val">${b.totalPages ? pct + '%' : ''}</span><div class="bar" role="progressbar" aria-label="${name} progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><span style="width:${pct}%"></span></div></div>
@@ -1616,7 +1690,7 @@ VIEWS.hobbies = {
     html += `<div class="items">${S.hobbies.slice().sort((a, b) => (hobbyStats(b).last || '').localeCompare(hobbyStats(a).last || '')).map(h => {
       const all = hobbyStats(h), m = hobbyStats(h, m30, t); const name = esc(h.name); const ent = hobbyEntries(h).slice(0, 3);
       const goalPct = h.goalMinutes ? Math.min(1, hobbyStats(h, weekStart(t), addDays(weekStart(t), 6)).minutes / h.goalMinutes) : null;
-      return `<article class="card item" aria-labelledby="hb-${h.id}"><div class="item-head"><span class="cat-badge">${icon(catIcon(h.category))}</span><div class="grow"><h3 id="hb-${h.id}">${name} ${sampleBadge(h)}</h3><p>${esc(catName(h.category))}</p></div><div class="item-actions"><button type="button" class="icon-btn" data-action="edit-hobby" data-id="${h.id}" aria-label="Edit ${name}">${icon('edit')}</button><button type="button" class="icon-btn" data-action="delete-hobby" data-id="${h.id}" aria-label="Delete ${name}">${icon('trash')}</button></div></div>
+      return `<article class="card item" data-hue="${hueOf(h.category)}" aria-labelledby="hb-${h.id}"><div class="item-head"><span class="cat-badge">${icon(catIcon(h.category))}</span><div class="grow"><h3 id="hb-${h.id}">${name} ${sampleBadge(h)}</h3><p>${esc(catName(h.category))}</p></div><div class="item-actions"><button type="button" class="icon-btn" data-action="edit-hobby" data-id="${h.id}" aria-label="Edit ${name}">${icon('edit')}</button><button type="button" class="icon-btn" data-action="delete-hobby" data-id="${h.id}" aria-label="Delete ${name}">${icon('trash')}</button></div></div>
         <div class="habit-stats" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">${[['Time invested', fmtHrs(all.minutes)], ['Last 30 days', fmtHrs(m.minutes)], ['Last session', all.last ? relDay(all.last) : '—']].map(([k, v]) => `<div style="padding:10px 12px;background:var(--surface-sunk);border-radius:var(--r-md);border:1px solid var(--border)"><p class="caption">${k}</p><p style="font-weight:600;font-variant-numeric:tabular-nums">${esc(v)}</p></div>`).join('')}</div>
         ${h.goal ? `<p style="font-size:14px"><strong>Goal:</strong> ${esc(h.goal)}</p>` : ''}${goalPct != null ? `<div class="bar-row"><span class="caption">This week</span><span class="val">${esc(fmtMin(hobbyStats(h, weekStart(t), addDays(weekStart(t), 6)).minutes))} of ${esc(fmtMin(h.goalMinutes))}</span><div class="bar ${goalPct >= 1 ? 'done' : ''}" role="progressbar" aria-label="${name} weekly time" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(goalPct * 100)}"><span style="width:${round(goalPct * 100, 1)}%"></span></div></div>` : ''}
         ${h.notes ? `<p class="caption" style="white-space:pre-wrap">${esc(h.notes)}</p>` : ''}
@@ -1685,7 +1759,7 @@ VIEWS.settings = {
       <section class="settings-grid" aria-labelledby="set-g"><div><h2 id="set-g">Weekly goals</h2><p class="desc">What you’d like to fit into a week. Shown on the dashboard and in Insights.</p></div>
         <form data-form="goals" novalidate><div class="form-grid two"><div class="field"><label for="g-act">Offline activities a week</label><input class="input tnum" id="g-act" name="activities" type="number" min="1" max="100" step="1" value="${st.goals.activities}"></div><div class="field"><label for="g-min">Time offline a week (minutes)</label><input class="input tnum" id="g-min" name="minutes" type="number" min="10" max="10000" step="10" value="${st.goals.minutes}"></div></div><button type="submit" class="btn btn-primary" style="margin-top:12px">Save goals</button></form></section>
       <section class="settings-grid" aria-labelledby="set-cat"><div><h2 id="set-cat">Categories</h2><p class="desc">Used for activities, plans and hobbies.</p></div>
-        <div>${S.categories.map(c => `<div class="cat-row"><span class="cat-badge sm">${icon(c.icon)}</span><div class="grow"><p style="font-weight:500">${esc(c.name)}</p><p class="caption">${plural(S.activities.filter(a => a.category === c.id).length, 'activity', 'activities')}</p></div><button type="button" class="icon-btn" data-action="edit-category" data-id="${c.id}" aria-label="Edit ${esc(c.name)}">${icon('edit')}</button><button type="button" class="icon-btn" data-action="delete-category" data-id="${c.id}" aria-label="Delete ${esc(c.name)}" ${S.categories.length <= 1 ? 'disabled' : ''}>${icon('trash')}</button></div>`).join('')}<button type="button" class="btn btn-secondary" style="margin-top:12px" data-action="new-category">${icon('plus')}Add category</button></div></section>
+        <div>${S.categories.map(c => `<div class="cat-row"><span class="cat-badge sm" data-hue="${hueOf(c.id)}">${icon(c.icon)}</span><div class="grow"><p style="font-weight:500">${esc(c.name)}</p><p class="caption">${plural(S.activities.filter(a => a.category === c.id).length, 'activity', 'activities')}</p></div><button type="button" class="icon-btn" data-action="edit-category" data-id="${c.id}" aria-label="Edit ${esc(c.name)}">${icon('edit')}</button><button type="button" class="icon-btn" data-action="delete-category" data-id="${c.id}" aria-label="Delete ${esc(c.name)}" ${S.categories.length <= 1 ? 'disabled' : ''}>${icon('trash')}</button></div>`).join('')}<button type="button" class="btn btn-secondary" style="margin-top:12px" data-action="new-category">${icon('plus')}Add category</button></div></section>
       <section class="settings-grid" aria-labelledby="set-ap"><div><h2 id="set-ap">Appearance</h2><p class="desc">“Match system” follows your device setting.</p></div><fieldset><legend class="sr-only">Theme</legend><div class="radio-cards">${theme('light', 'Light', '<span style="background:#F7F5F0"></span><span style="background:#FFFFFF"></span><span style="background:#899687"></span>')}${theme('dark', 'Dark', '<span style="background:#1A1B18"></span><span style="background:#23251F"></span><span style="background:#8F9C8C"></span>')}${theme('system', 'Match system', '<span style="background:#F7F5F0"></span><span style="background:#1A1B18"></span><span style="background:#899687"></span>')}</div></fieldset></section>
       <section class="settings-grid" aria-labelledby="set-gd"><div><h2 id="set-gd">Guidance</h2><p class="desc">Page tips and the welcome guide.</p></div><div class="stack"><label class="check"><input type="checkbox" ${st.showTips ? 'checked' : ''} data-change="show-tips"><span>Show page tips</span></label><div class="row-wrap"><button type="button" class="btn btn-secondary" data-action="show-onboarding">Show welcome guide</button>${st.dismissedTips.length ? `<button type="button" class="btn btn-ghost" data-action="restore-tips">Restore ${plural(st.dismissedTips.length, 'dismissed tip')}</button>` : ''}</div></div></section>
       <section class="settings-grid" aria-labelledby="set-dt"><div><h2 id="set-dt">Your data</h2><p class="desc">Back up regularly. A backup is a single file you can keep anywhere.</p></div>
